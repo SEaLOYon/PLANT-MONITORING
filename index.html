@@ -295,6 +295,147 @@
   }
 
 
+  /* ══════════ TOOL KEEPER ══════════ */
+  .tk-role-badge{display:inline-flex;align-items:center;background:rgba(6,182,212,.15);border:1px solid rgba(6,182,212,.35);border-radius:5px;padding:1px 7px;font-size:.62rem;font-family:Rajdhani,sans-serif;font-weight:700;color:var(--accent2);letter-spacing:.06em;margin-left:6px;}
+  .tk-tab-count{display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 5px;border-radius:99px;background:var(--accent);color:#fff;font-size:.62rem;font-family:DM Sans,sans-serif;font-weight:500;letter-spacing:0;}
+  #panel-tkcount,#panel-tklist,#panel-tkreq{overflow:visible;}
+  .tk-sync{margin-top:.75rem;padding:.65rem .75rem;background:var(--surface2);border:1px solid var(--border);border-radius:9px;font-size:.72rem;}
+  .tk-sync-row{display:flex;gap:.6rem;line-height:1.5;color:var(--text);}
+  .tk-sync-lbl{flex-shrink:0;width:86px;color:var(--muted);font-family:Rajdhani,sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.62rem;padding-top:2px;}
+  .tk-sync-warn{margin-top:.45rem;color:var(--warn);}
+  .tk-sync .tk-link-btn{margin-top:.55rem;width:100%;}
+  .tk-sticky{position:sticky;top:var(--tk-top,139px);z-index:20;background:var(--bg);margin:0 -.9rem .7rem;padding:.6rem .9rem .55rem;border-bottom:1px solid var(--border);}
+  .tk-search{position:relative;}
+  .tk-search svg{position:absolute;left:.85rem;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--muted);fill:none;stroke-width:2.2;pointer-events:none;}
+  .tk-search input[type="text"]{padding-left:2.5rem;padding-right:2.4rem;}
+  .tk-clear{position:absolute;right:.45rem;top:50%;transform:translateY(-50%);width:32px;height:32px;border:none;border-radius:7px;background:transparent;color:var(--muted);font-size:1.2rem;cursor:pointer;display:none;}
+  .tk-clear.show{display:block;}
+  .tk-filters{display:flex;gap:.4rem;margin-top:.5rem;overflow-x:auto;scrollbar-width:none;}
+  .tk-filters::-webkit-scrollbar{display:none;}
+  .tk-chip{flex-shrink:0;padding:.38rem .75rem;border:1px solid var(--border);border-radius:99px;background:var(--surface2);color:var(--muted);font-family:Rajdhani,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+  .tk-chip.active{background:rgba(6,182,212,.14);border-color:var(--accent2);color:var(--accent2);}
+  .tk-chip b{font-weight:700;margin-left:3px;opacity:.85;}
+  .tk-mini-prog{display:flex;align-items:center;gap:.6rem;margin-top:.55rem;font-family:Rajdhani,sans-serif;font-size:.72rem;font-weight:700;color:var(--muted);letter-spacing:.05em;}
+  .tk-mini-prog .tk-bar{flex:1;height:6px;}
+  .tk-prog-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.5rem;}
+  .tk-prog-num{font-family:Rajdhani,sans-serif;font-size:1.6rem;font-weight:700;color:#fff;line-height:1;}
+  .tk-prog-num small{font-size:.9rem;color:var(--muted);font-weight:600;}
+  .tk-prog-pct{font-family:Rajdhani,sans-serif;font-size:1.1rem;font-weight:700;color:var(--accent2);}
+  .tk-bar{height:10px;background:var(--surface3);border-radius:99px;overflow:hidden;}
+  .tk-bar-fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;transition:width .35s ease;}
+  .tk-bar-fill.done{background:var(--success);}
+  .tk-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin-top:.75rem;}
+  .tk-stat{background:var(--surface2);border:1px solid rgba(99,180,255,.08);border-radius:8px;padding:.45rem .3rem;text-align:center;}
+  .tk-stat b{display:block;font-family:Rajdhani,sans-serif;font-size:1.1rem;font-weight:700;line-height:1.1;}
+  .tk-stat span{font-size:.58rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;}
+  .tk-saved{font-size:.68rem;color:var(--muted);margin-top:.6rem;display:flex;align-items:center;gap:6px;min-height:1em;}
+  .tk-saved .dot{width:6px;height:6px;}
+  .tk-item{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--surface3);border-radius:10px;padding:.75rem .85rem;margin-bottom:.6rem;}
+  .tk-item.counted{border-left-color:var(--success);}
+  .tk-item.var-short{border-left-color:var(--danger);}
+  .tk-item.var-over{border-left-color:var(--warn);}
+  .tk-item.need-remark .tk-remarks{border-color:rgba(245,158,11,.55);}
+  .tk-item-name{font-weight:500;font-size:.9rem;line-height:1.3;color:var(--text);}
+  .tk-item-meta{font-size:.7rem;color:var(--muted);margin-top:2px;font-family:Rajdhani,sans-serif;font-weight:600;letter-spacing:.04em;}
+  .tk-item-meta .code{color:var(--accent2);}
+  .tk-count-row{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:.5rem;margin-top:.6rem;align-items:end;}
+  .tk-cell label{display:block;font-family:Rajdhani,sans-serif;font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:center;margin-bottom:3px;}
+  .tk-box{height:44px;display:flex;align-items:center;justify-content:center;background:var(--surface2);border:1px dashed rgba(99,180,255,.18);border-radius:9px;font-family:Rajdhani,sans-serif;font-weight:700;font-size:1.1rem;color:var(--muted);}
+  .tk-box.zero{color:var(--success);border:1px solid rgba(16,185,129,.4);background:rgba(16,185,129,.08);}
+  .tk-box.short{color:var(--danger);border:1px solid rgba(239,68,68,.4);background:rgba(239,68,68,.08);}
+  .tk-box.over{color:var(--warn);border:1px solid rgba(245,158,11,.4);background:rgba(245,158,11,.08);}
+  .tk-item input[type="number"]{height:44px;}
+  .tk-item input.tk-remarks,.tk-line input[type="text"]{height:40px;margin-top:.55rem;font-size:.82rem;}
+  .tk-fixed-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:.7rem .9rem calc(.7rem + env(safe-area-inset-bottom));background:rgba(11,15,26,.94);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-top:1px solid var(--border);}
+  .tk-fixed-bar .submit-btn{max-width:720px;margin:0 auto;}
+  .tk-fixed-bar .tk-btn-sub{font-family:DM Sans,sans-serif;font-size:.75rem;font-weight:500;letter-spacing:0;opacity:.85;}
+  body.tk-bar-on .toast{bottom:6.2rem;}
+  body.tk-bar-on{padding-bottom:7rem;}
+  .tk-empty{text-align:center;padding:2rem 1rem;color:var(--muted);font-size:.85rem;line-height:1.5;}
+  .tk-empty button{margin-top:.8rem;}
+  .tk-link-btn{background:none;border:1px solid var(--border);border-radius:8px;color:var(--accent2);padding:.45rem .9rem;font-family:DM Sans,sans-serif;font-size:.8rem;cursor:pointer;}
+  .tk-hint{display:flex;gap:8px;align-items:flex-start;font-size:.74rem;color:var(--muted);line-height:1.45;background:rgba(59,130,246,.07);border:1px solid rgba(59,130,246,.2);border-radius:9px;padding:.6rem .75rem;margin-bottom:.7rem;}
+  .tk-hint svg{width:15px;height:15px;stroke:var(--accent);fill:none;stroke-width:2.2;flex-shrink:0;margin-top:1px;}
+  .tk-part{position:relative;overflow:hidden;display:flex;align-items:center;gap:.7rem;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.75rem .85rem;margin-bottom:.55rem;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;transition:transform .15s,border-color .15s,background .15s;}
+  .tk-part::after{content:'';position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--accent2);}
+  .tk-part.holding{transform:scale(.985);border-color:var(--accent2);}
+  .tk-part.holding::after{width:100%;transition:width .5s linear;}
+  .tk-part.in-cart{border-color:rgba(16,185,129,.5);background:rgba(16,185,129,.06);}
+  .tk-part-main{flex:1;min-width:0;}
+  .tk-part-held{display:none;font-size:.68rem;color:var(--success);margin-top:4px;font-weight:500;}
+  .tk-part.in-cart .tk-part-held{display:block;}
+  .tk-add-btn{width:40px;height:40px;flex-shrink:0;border-radius:10px;border:1px solid rgba(59,130,246,.4);background:rgba(59,130,246,.1);color:var(--accent);font-size:1.3rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+  .tk-part.in-cart .tk-add-btn{border-color:rgba(16,185,129,.5);background:rgba(16,185,129,.12);color:var(--success);}
+  .tk-line{background:var(--surface2);border:1px solid rgba(99,180,255,.1);border-radius:10px;padding:.7rem .8rem;margin-bottom:.55rem;}
+  .tk-line-top{display:flex;align-items:flex-start;gap:.6rem;}
+  .tk-line-top .tk-part-main{flex:1;}
+  .tk-qty{width:84px;flex-shrink:0;}
+  .tk-qty label{display:block;font-family:Rajdhani,sans-serif;font-size:.58rem;font-weight:700;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;text-align:center;margin-bottom:2px;}
+  .tk-qty input[type="number"]{height:40px;font-size:1rem;}
+  .tk-line .del-btn{margin-top:14px;flex-shrink:0;}
+  #panel-tkcount::before,#panel-tklist::before,#panel-tkreq::before{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'><g stroke='%2306b6d4' stroke-width='1.6' fill='none'><rect x='35' y='55' width='70' height='50' rx='4'/><path d='M55,55 L55,45 Q55,38 62,38 L78,38 Q85,38 85,45 L85,55'/><line x1='35' y1='75' x2='105' y2='75'/><rect x='63' y='70' width='14' height='10' rx='2'/></g></svg>");animation:bgDrift 90s linear infinite;}
+
+
+  /* ══════════ DASHBOARD (SUPER) ══════════ */
+  .viz-root{--good:#10b981;--crit:#ef4444;--over:#d28e05;--track:#1f2d47;}
+  #panel-dash .container{max-width:1100px;}
+  #panel-dash{overflow:visible;}
+  .db-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin-bottom:.8rem;}
+  .db-bar .tk-chip:disabled{opacity:.45;cursor:not-allowed;}
+  .db-spacer{flex:1;}
+  .db-upd{font-size:.68rem;color:var(--muted);}
+  .db-refresh{height:34px;padding:0 .8rem;border-radius:8px;border:1px solid var(--border);background:var(--surface2);color:var(--accent2);font-family:Rajdhani,sans-serif;font-weight:700;font-size:.75rem;letter-spacing:.06em;cursor:pointer;display:flex;align-items:center;gap:6px;}
+  .db-refresh svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2;}
+  .db-refresh.busy svg{animation:spin 1s linear infinite;}
+  .db-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:.9rem;margin-bottom:.9rem;}
+  .db-grid .card{margin-bottom:0;}
+  .db-plant-head{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;margin-bottom:.2rem;}
+  .db-plant-name{font-family:Rajdhani,sans-serif;font-size:1.25rem;font-weight:700;letter-spacing:.06em;color:#fff;}
+  .db-sync{font-size:.64rem;color:var(--muted);text-align:right;}
+  .db-hero{display:flex;align-items:baseline;gap:.5rem;margin:.5rem 0 .45rem;}
+  .db-hero b{font-family:Rajdhani,sans-serif;font-size:2.6rem;font-weight:700;line-height:1;color:var(--text);}
+  .db-hero span{font-size:.78rem;color:var(--muted);}
+  .db-seg{display:flex;gap:2px;height:14px;border-radius:4px;overflow:hidden;background:var(--track);margin-top:.75rem;}
+  .db-seg div{height:100%;min-width:0;}
+  .db-seg div:first-child{border-radius:4px 0 0 4px;} .db-seg div:last-child{border-radius:0 4px 4px 0;}
+  .db-legend{display:flex;flex-wrap:wrap;gap:.35rem .9rem;margin-top:.45rem;font-size:.7rem;color:var(--muted);}
+  .db-legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px;}
+  .db-legend b{color:var(--text);font-weight:500;}
+  .db-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin-top:.8rem;}
+  .db-tile{background:var(--surface2);border:1px solid rgba(99,180,255,.08);border-radius:8px;padding:.5rem .35rem;text-align:center;}
+  .db-tile b{display:block;font-family:Rajdhani,sans-serif;font-size:1.15rem;font-weight:700;color:var(--text);line-height:1.1;}
+  .db-tile span{font-size:.56rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;}
+  .db-last{font-size:.7rem;color:var(--muted);margin-top:.7rem;line-height:1.45;}
+  .db-last b{color:var(--accent2);font-weight:500;}
+  .db-hist{margin-top:.75rem;}
+  .db-hist-title{font-family:Rajdhani,sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.25rem;}
+  .db-hist svg{width:100%;height:84px;display:block;overflow:visible;}
+  .db-hist .pt{cursor:pointer;}
+  .db-tip{position:fixed;z-index:300;pointer-events:none;background:#0b0f1a;border:1px solid var(--border);border-radius:8px;padding:.45rem .6rem;font-size:.72rem;color:var(--text);box-shadow:0 6px 20px rgba(0,0,0,.5);display:none;max-width:240px;line-height:1.4;}
+  .db-tip b{font-family:Rajdhani,sans-serif;font-size:.85rem;}
+  .db-table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px;}
+  .db-table{width:100%;border-collapse:collapse;min-width:620px;font-size:.78rem;}
+  .db-table th{font-family:Rajdhani,sans-serif;font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent2);background:var(--surface2);padding:.55rem .6rem;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap;cursor:pointer;}
+  .db-table th.num,.db-table td.num{text-align:right;}
+  .db-table td{padding:.5rem .6rem;border-bottom:1px solid rgba(99,180,255,.07);vertical-align:top;}
+  .db-table tr:hover td{background:rgba(59,130,246,.06);}
+  .db-table .code{font-family:Rajdhani,sans-serif;font-weight:700;color:var(--accent2);font-size:.75rem;}
+  .db-v{font-family:Rajdhani,sans-serif;font-weight:700;font-size:.9rem;white-space:nowrap;}
+  .db-v.short{color:var(--crit,#ef4444);} .db-v.over{color:var(--over);}
+  .db-rem{color:var(--muted);font-size:.74rem;}
+  .db-more{display:block;margin:.6rem auto 0;}
+  .db-req{background:var(--surface2);border:1px solid rgba(99,180,255,.1);border-radius:10px;padding:.7rem .8rem;margin-bottom:.55rem;}
+  .db-req-top{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .6rem;}
+  .db-req-who{font-weight:500;font-size:.88rem;}
+  .db-req-meta{font-size:.68rem;color:var(--muted);margin-top:3px;}
+  .db-pill{font-family:Rajdhani,sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.06em;padding:2px 7px;border-radius:5px;border:1px solid var(--border);color:var(--muted);text-transform:uppercase;}
+  .db-pill.p-urgent{color:var(--warn);border-color:rgba(245,158,11,.5);}
+  .db-pill.p-critical{color:var(--danger);border-color:rgba(239,68,68,.5);}
+  .db-pill.s-pending{color:var(--accent2);border-color:rgba(6,182,212,.5);}
+  .db-req ul{margin:.45rem 0 0 1rem;font-size:.76rem;line-height:1.55;}
+  .db-req li span{color:var(--muted);}
+  .db-err{color:var(--danger);font-size:.8rem;padding:.5rem 0;}
+
   @keyframes spin { to { transform:rotate(360deg); } }
   @keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-8px)} 40%{transform:translateX(8px)} 60%{transform:translateX(-5px)} 80%{transform:translateX(5px)} }
 </style>
@@ -316,6 +457,19 @@
   </div>
 </div>
 
+<div class="pw-overlay" id="pwOverlay">
+  <div class="pw-card">
+    <div class="pw-title" id="pwTitle">Change Password</div>
+    <div class="pw-sub" id="pwSub">Enter your current password and a new one.</div>
+    <div class="login-field" id="pwCurrentWrap"><label id="pwCurrentLbl">Current password</label><input type="password" id="pwCurrent" autocomplete="current-password"/></div>
+    <div class="login-field"><label>New password</label><input type="password" id="pwNew" autocomplete="new-password" placeholder="At least 4 characters"/></div>
+    <div class="login-field"><label>Confirm new password</label><input type="password" id="pwConfirm" autocomplete="new-password"/></div>
+    <button class="login-btn" id="pwSaveBtn" onclick="savePassword()">Save</button>
+    <button class="logout-btn" id="pwCancelBtn" onclick="closePwChange()" style="display:block;margin:.8rem auto 0;font-size:.75rem;">Cancel</button>
+    <div class="login-error" id="pwError"></div>
+  </div>
+</div>
+
 <div class="header">
   <div class="header-icon" style="background:transparent;overflow:hidden;"><img src="./icon-192.png" alt="TechMon" style="width:38px;height:38px;border-radius:9px;display:block;"/></div>
   <div class="header-text"><h1>TECHMON</h1><p>Vienovo · Technician Monitoring</p></div>
@@ -327,6 +481,7 @@
 <div class="live-bar"><div class="dot"></div><span>Live · Syncs to dashboard</span></div>
 
 <div class="tab-nav-wrap"><div class="tab-nav">
+  <button class="tab-btn" style="display:none" onclick="switchTab('dash')" id="tab-dash"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Dashboard</button>
   <button class="tab-btn active" onclick="switchTab('electrical')" id="tab-electrical"><svg viewBox="0 0 24 24"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Line</button>
   <button class="tab-btn" onclick="switchTab('econsum')" id="tab-econsum"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="8" y2="15"/><line x1="11" y1="15" x2="13" y2="15"/></svg>Consumption</button>
   <button class="tab-btn" onclick="switchTab('vibration')" id="tab-vibration"><svg viewBox="0 0 24 24"><path d="M2 12h2l3-9 4 18 3-9h2"/><line x1="20" y1="8" x2="20" y2="16"/></svg>Vibration</button>
@@ -336,6 +491,9 @@
   <button class="tab-btn" onclick="switchTab('purchase')" id="tab-purchase"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>Purchase</button>
   <button class="tab-btn" onclick="switchTab('rolldie')" id="tab-rolldie"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/></svg>Rolls &amp; Die</button>
   <button class="tab-btn" onclick="switchTab('prodstat')" id="tab-prodstat"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Production</button>
+  <button class="tab-btn tk-tab" style="display:none" onclick="switchTab('tkcount')" id="tab-tkcount"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Count</button>
+  <button class="tab-btn tk-tab" style="display:none" onclick="switchTab('tklist')" id="tab-tklist"><svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>List</button>
+  <button class="tab-btn tk-tab" style="display:none" onclick="switchTab('tkreq')" id="tab-tkreq"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>Request<span class="tk-tab-count" id="tkReqBadge" style="display:none">0</span></button>
 </div></div>
 
 <!-- TAB 1: LINE -->
@@ -667,6 +825,155 @@
   </button>
 </form></div></div>
 
+<!-- ══════════ DASHBOARD (SUPER only) ══════════ -->
+<div class="tab-panel viz-root" id="panel-dash"><div class="container">
+  <div class="db-bar">
+    <button type="button" class="tk-chip active">Spare Count</button>
+    <button type="button" class="tk-chip" disabled title="Coming next">Electricity</button>
+    <button type="button" class="tk-chip" disabled title="Coming next">Boiler</button>
+    <button type="button" class="tk-chip" disabled title="Coming next">Production</button>
+  </div>
+  <div class="db-bar" id="dbPlantBar">
+    <button type="button" class="tk-chip active" data-p="" onclick="dbSetPlant('')">All plants</button>
+    <button type="button" class="tk-chip" data-p="ARGAO" onclick="dbSetPlant('ARGAO')">ARGAO</button>
+    <button type="button" class="tk-chip" data-p="HOREB" onclick="dbSetPlant('HOREB')">HOREB</button>
+    <div class="db-spacer"></div>
+    <span class="db-upd" id="dbUpdated"></span>
+    <button type="button" class="db-refresh" id="dbRefresh" onclick="dbLoad()"><svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>REFRESH</button>
+  </div>
+
+  <div class="db-grid" id="dbPlants"><div class="card"><div class="tk-empty">Loading spare count...</div></div></div>
+
+  <div class="card"><div class="card-title">Items With Variance</div>
+    <div class="db-bar" style="margin-bottom:.6rem;">
+      <button type="button" class="tk-chip active" data-v="all" onclick="dbSetVar('all')">All <b id="dbVAll">0</b></button>
+      <button type="button" class="tk-chip" data-v="short" onclick="dbSetVar('short')">▼ Short <b id="dbVShort">0</b></button>
+      <button type="button" class="tk-chip" data-v="over" onclick="dbSetVar('over')">▲ Over <b id="dbVOver">0</b></button>
+      <div class="tk-search" style="flex:1;min-width:180px;"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" id="dbVarSearch" placeholder="Search item, code, remarks..." oninput="dbRenderVar()" style="height:38px;"/></div>
+    </div>
+    <div class="db-table-wrap"><table class="db-table"><thead><tr>
+      <th onclick="dbSort('plant')">Plant</th><th onclick="dbSort('description')">Item</th>
+      <th class="num" onclick="dbSort('sap')">SAP</th><th class="num" onclick="dbSort('floor')">Floor</th>
+      <th class="num" onclick="dbSort('abs')">Variance</th><th>Remarks / Where used</th>
+    </tr></thead><tbody id="dbVarBody"></tbody></table></div>
+    <button type="button" class="tk-link-btn db-more" id="dbVarMore" style="display:none" onclick="dbVarLimit+=50;dbRenderVar()">Show more</button>
+  </div>
+
+  <div class="card"><div class="card-title">Tool Keeper Requests</div>
+    <div class="db-bar" style="margin-bottom:.6rem;">
+      <button type="button" class="tk-chip active" data-r="Pending" onclick="dbSetReq('Pending')">Pending <b id="dbRPend">0</b></button>
+      <button type="button" class="tk-chip" data-r="" onclick="dbSetReq('')">All <b id="dbRAll">0</b></button>
+    </div>
+    <div id="dbReqList"></div>
+  </div>
+</div></div>
+<div class="db-tip" id="dbTip"></div>
+
+<!-- ══════════ TOOL KEEPER: COUNT ══════════ -->
+<div class="tab-panel" id="panel-tkcount"><div class="container">
+  <div class="card"><div class="card-title">Inventory Count</div>
+    <div class="row-2">
+      <div class="field"><label>Plant <span class="required">*</span></label>
+        <select class="tk-plant-sel" onchange="tkSetPlant(this.value)"><option value="" disabled selected>Select plant...</option><option value="HOREB">HOREB</option><option value="ARGAO">ARGAO</option></select>
+      </div>
+      <div class="field"><label>Date &amp; Time</label><div class="timestamp-pill"><div class="ts-dot"></div><span class="ts-display">—</span></div></div>
+    </div>
+    <div class="field"><label>Tool Keeper</label><div class="id-locked"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="id-locked-val tk-name-val">—</span><span class="id-locked-sub">signed in</span></div></div>
+    <div class="tk-sync" id="tkSyncBox" style="display:none;">
+      <div class="tk-sync-row"><span class="tk-sync-lbl">SAP inventory</span><span id="tkSyncInv">—</span></div>
+      <div class="tk-sync-row"><span class="tk-sync-lbl">Count sheet</span><span id="tkSyncCount">—</span></div>
+      <div class="tk-sync-warn" id="tkSyncWarn" style="display:none;"></div>
+      <button type="button" class="tk-link-btn" id="tkSyncBtn" onclick="tkSyncSbo()">⟳ Sync SBO now</button>
+    </div>
+  </div>
+
+  <div class="card"><div class="card-title">Count Progress</div>
+    <div class="tk-prog-top">
+      <div class="tk-prog-num"><span id="tkProgCounted">0</span> <small>/ <span id="tkProgTotal">0</span> items counted</small></div>
+      <div class="tk-prog-pct" id="tkProgPct">0%</div>
+    </div>
+    <div class="tk-bar"><div class="tk-bar-fill" id="tkProgFill"></div></div>
+    <div class="tk-stats">
+      <div class="tk-stat"><b id="tkStatLeft">0</b><span>Remaining</span></div>
+      <div class="tk-stat"><b id="tkStatMatch" style="color:var(--success)">0</b><span>Match</span></div>
+      <div class="tk-stat"><b id="tkStatShort" style="color:var(--danger)">0</b><span>Short</span></div>
+      <div class="tk-stat"><b id="tkStatOver" style="color:var(--warn)">0</b><span>Over</span></div>
+    </div>
+    <div class="tk-saved" id="tkCountSaved"></div>
+  </div>
+
+  <div class="tk-sticky">
+    <div class="tk-search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="tkCountSearch" placeholder="Search plant inventory — item, code, location..." autocomplete="off" oninput="tkFilterCount()"/>
+      <button type="button" class="tk-clear" id="tkCountClear" onclick="tkClearSearch('tkCountSearch')">×</button>
+    </div>
+    <div class="tk-filters" id="tkCountFilters">
+      <button type="button" class="tk-chip active" data-f="all" onclick="tkSetCountFilter('all')">All<b id="tkFAll">0</b></button>
+      <button type="button" class="tk-chip" data-f="todo" onclick="tkSetCountFilter('todo')">Not counted<b id="tkFTodo">0</b></button>
+      <button type="button" class="tk-chip" data-f="done" onclick="tkSetCountFilter('done')">Counted<b id="tkFDone">0</b></button>
+      <button type="button" class="tk-chip" data-f="var" onclick="tkSetCountFilter('var')">With variance<b id="tkFVar">0</b></button>
+    </div>
+    <div class="tk-mini-prog"><div class="tk-bar"><div class="tk-bar-fill" id="tkMiniFill"></div></div><span id="tkMiniTxt">0 / 0</span></div>
+  </div>
+
+  <div id="tkCountList"><div class="tk-empty">Select a plant to load the inventory...</div></div>
+  <div class="tk-empty" id="tkCountNoMatch" style="display:none;">No items match your search.</div>
+
+  <div class="tk-fixed-bar">
+    <button type="button" class="submit-btn" id="tkCountSubmitBtn" onclick="tkSubmitCount()"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>SUBMIT COUNT <span class="tk-btn-sub" id="tkCountBtnSub"></span></button>
+  </div>
+</div></div>
+
+<!-- ══════════ TOOL KEEPER: SPARE PART LIST ══════════ -->
+<div class="tab-panel" id="panel-tklist"><div class="container">
+  <div class="tk-sticky">
+    <div class="tk-search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="tkListSearch" placeholder="Search spare parts — name, code, model..." autocomplete="off" oninput="tkFilterList()"/>
+      <button type="button" class="tk-clear" id="tkListClear" onclick="tkClearSearch('tkListSearch')">×</button>
+    </div>
+  </div>
+  <div class="tk-hint"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span><b>Press and hold</b> a spare part (or tap <b>+</b>) to hold it for a request. Held items go to the <b>REQUEST</b> tab.</span></div>
+  <div id="tkPartList"><div class="tk-empty">Select a plant in the COUNT tab to load the spare part list...</div></div>
+  <div class="tk-empty" id="tkListNoMatch" style="display:none;">No spare parts match your search.<br><button type="button" class="tk-link-btn" onclick="tkRequestFromSearch()">Request it as a new item →</button></div>
+</div></div>
+
+<!-- ══════════ TOOL KEEPER: REQUEST ══════════ -->
+<div class="tab-panel" id="panel-tkreq"><div class="container">
+  <div class="card"><div class="card-title">Request Details</div>
+    <div class="row-2">
+      <div class="field"><label>Plant <span class="required">*</span></label>
+        <select class="tk-plant-sel" onchange="tkSetPlant(this.value)"><option value="" disabled selected>Select plant...</option><option value="HOREB">HOREB</option><option value="ARGAO">ARGAO</option></select>
+      </div>
+      <div class="field"><label>Priority</label>
+        <select id="tkReqPriority" onchange="tkReqField('priority',this.value)"><option value="Routine">Routine</option><option value="Urgent">Urgent</option><option value="Critical">Critical</option></select>
+      </div>
+    </div>
+    <div class="field"><label>Needed By (name of person) <span class="required">*</span></label>
+      <input type="text" id="tkReqNeededBy" placeholder="e.g. Juan Dela Cruz — Pellet Mill" oninput="tkReqField('neededBy',this.value)"/>
+    </div>
+    <div class="field"><label>Purpose / Plant Need</label>
+      <textarea id="tkReqPurpose" placeholder="What is it for? e.g. replacement for worn bearing at Hammer Mill #2" oninput="tkReqField('purpose',this.value)"></textarea>
+    </div>
+    <div class="field"><label>Tool Keeper</label><div class="id-locked"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="id-locked-val tk-name-val">—</span><span class="id-locked-sub">signed in</span></div></div>
+  </div>
+
+  <div class="card"><div class="card-title">From Spare Part List <span id="tkReqListCount" style="color:var(--muted);letter-spacing:0;"></span></div>
+    <div id="tkReqListItems"></div>
+  </div>
+
+  <div class="card"><div class="card-title">Items Not in the List</div>
+    <div id="tkReqExtraItems"></div>
+    <button type="button" class="add-device-btn" style="margin:0;" onclick="tkAddExtra()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Item Not in List</button>
+  </div>
+  <div class="tk-saved" id="tkReqSaved" style="justify-content:center;"></div>
+
+  <div class="tk-fixed-bar">
+    <button type="button" class="submit-btn" id="tkReqSubmitBtn" onclick="tkSubmitRequest()"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>SUBMIT REQUEST <span class="tk-btn-sub" id="tkReqBtnSub"></span></button>
+  </div>
+</div></div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -689,12 +996,12 @@
 
 
   // PMS-v6-TRIAL — adds Rolls & Die tab + PMO role + time-based shift auto-detect
-  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwJYpavidaoJTx4WgbZppdpX-TCZz9c7WThQYzHGyW_KeTxxyOlkVTcjdTzaPEBrte-/exec';
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzL77dBxDeVhzd6DHgEXTsDDOizlXo1R4y3-MpaF8C3xf3IRgl5MPMxUOZpscFHL6yl/exec';
   const SPIN_SVG = '<svg viewBox="0 0 24 24" style="animation:spin 1s linear infinite;width:17px;height:17px;stroke:#fff;fill:none;stroke-width:2.2"><path d="M21 12a9 9 0 1 1-6.22-8.56"/></svg>';
   const SEND_SVG = '<svg viewBox="0 0 24 24" style="width:17px;height:17px;stroke:#fff;fill:none;stroke-width:2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>';
 
-  var PANELS=['electrical','econsum','vibration','fuel','chemical','boiler','purchase','rolldie','prodstat'];
-  function switchTab(id){PANELS.forEach(function(p){document.getElementById('panel-'+p).classList.toggle('active',p===id);document.getElementById('tab-'+p).classList.toggle('active',p===id);});window.scrollTo({top:0,behavior:'smooth'});if(id==='prodstat'){var pp=document.getElementById('ps-plant');if(pp&&pp.value)loadProdEquip(pp.value);}}
+  var PANELS=['electrical','econsum','vibration','fuel','chemical','boiler','purchase','rolldie','prodstat','tkcount','tklist','tkreq','dash'];
+  function switchTab(id){PANELS.forEach(function(p){document.getElementById('panel-'+p).classList.toggle('active',p===id);document.getElementById('tab-'+p).classList.toggle('active',p===id);});window.scrollTo({top:0,behavior:'smooth'});if(id==='prodstat'){var pp=document.getElementById('ps-plant');if(pp&&pp.value)loadProdEquip(pp.value);}if(typeof tkOnTabShown==='function')tkOnTabShown(id);if(id==='dash'&&typeof dbOnShow==='function')dbOnShow();}
 
   var MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],DA=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
   function pad(n){return String(n).padStart(2,'0');}
@@ -733,7 +1040,14 @@
 
 
   // ── CHANGE PASSWORD ──
-  function openPwChange(){
+  var pwFirstMode=false,pwTempPw='';
+  function openPwChange(first){
+    pwFirstMode=!!first;
+    document.getElementById('pwTitle').textContent=first?'Set Your Password':'Change Password';
+    document.getElementById('pwSub').textContent=first?'Welcome! This is your first login. Choose your own password to continue.':'Enter your current password and a new one.';
+    document.getElementById('pwCurrentLbl').textContent=first?'Temporary password (given by admin)':'Current password';
+    document.getElementById('pwCurrentWrap').style.display=(first&&pwTempPw)?'none':'';
+    document.getElementById('pwCancelBtn').style.display=first?'none':'block';
     document.getElementById('pwCurrent').value='';
     document.getElementById('pwNew').value='';
     document.getElementById('pwConfirm').value='';
@@ -749,9 +1063,11 @@
     var con=document.getElementById('pwConfirm').value;
     var err=document.getElementById('pwError');
     var btn=document.getElementById('pwSaveBtn');
+    if(pwFirstMode&&pwTempPw)cur=pwTempPw;
     if(!cur||!neu||!con){err.textContent='Fill in all fields.';err.classList.add('show');return;}
     if(neu.length<4){err.textContent='New password must be at least 4 characters.';err.classList.add('show');return;}
     if(neu!==con){err.textContent='New passwords do not match.';err.classList.add('show');return;}
+    if(pwFirstMode&&neu===cur){err.textContent='Choose a password different from the temporary one.';err.classList.add('show');return;}
     if(!currentUser){err.textContent='Not logged in.';err.classList.add('show');return;}
     btn.disabled=true;btn.textContent='Saving...';err.classList.remove('show');
 
@@ -761,8 +1077,9 @@
     window[cbName]=function(res){
       cleanup();
       if(res&&res.result==='success'){
+        var wasFirst=pwFirstMode;pwFirstMode=false;pwTempPw='';
         closePwChange();
-        showToast('Password updated successfully!');
+        showToast(wasFirst?'Password set — welcome!':'Password updated successfully!');
       } else {
         err.textContent=res&&res.message?res.message:'Failed. Try again.';
         err.classList.add('show');
@@ -770,7 +1087,7 @@
       btn.disabled=false;btn.textContent='Save';
     };
     s.onerror=function(){cleanup();err.textContent='Network error.';err.classList.add('show');btn.disabled=false;btn.textContent='Save';};
-    s.src=SCRIPT_URL+'?action=changePassword'
+    s.src=SCRIPT_URL+'?action='+(pwFirstMode?'setFirstPassword':'changePassword')
          +'&username='+encodeURIComponent(currentUser.name)
          +'&currentPw='+encodeURIComponent(cur)
          +'&newPw='+encodeURIComponent(neu)
@@ -1244,6 +1561,7 @@
     var btn=document.getElementById('loginBtn'),errEl=document.getElementById('loginError');
     if(!username||!password){errEl.textContent='Please enter both fields.';errEl.classList.add('show');return;}
     btn.disabled=true;btn.innerHTML=SPIN_SVG+' Signing in...';errEl.classList.remove('show');
+    pwTempPw=password;
     var attempt = 0;
     function tryLogin() {
       attempt++;
@@ -1330,7 +1648,11 @@
     document.getElementById('loginUser').value='';document.getElementById('loginPass').value='';
     document.getElementById('loginBtn').disabled=false;
     document.getElementById('loginBtn').innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" style="stroke:#fff;fill:none;stroke-width:2.2;flex-shrink:0;"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg> SIGN IN';
-    showToast('Welcome, '+user.name+'!');
+    tkOnLogin(user);
+    dbOnLogin(user);
+    saveSession(user);
+    checkPwSetup(user);
+    if(!loginSuccess._silent) showToast('Welcome, '+user.name+'!');
   }
 
   function loginFailed(msg){
@@ -1341,6 +1663,10 @@
   }
 
   function doLogout(){
+    pwTempPw='';pwFirstMode=false;closePwChange();
+    clearSession();
+    tkOnLogout();
+    document.getElementById('tab-dash').style.display='none';DB.data=null;
     currentUser=null;
     restoreTechView();
     ['elec','ec','vib','fuel','chem','boiler','pr','rd','ps'].forEach(function(p){
@@ -1625,6 +1951,619 @@
     var params={type:'purchase',timestamp:now.toISOString(),date:now.toLocaleDateString('en-PH'),time:now.toLocaleTimeString('en-PH'),plant:document.getElementById('pr-plant').value,technician:document.getElementById('pr-tech').value,priority:document.getElementById('pr-priority').value,items:JSON.stringify(items)};
     submitViaJSONP(params,function(){showToast('Purchase request submitted!');document.getElementById('purchaseForm').reset();document.getElementById('prItemList').innerHTML='';prCount=0;addPRItem();window.scrollTo({top:0,behavior:'smooth'});btn.disabled=false;btn.innerHTML=SEND_SVG+' SUBMIT PURCHASE REQUEST';},function(){showToast('Failed.',true);btn.disabled=false;btn.innerHTML=SEND_SVG+' SUBMIT PURCHASE REQUEST';});
   });
+
+
+  // ── First login: force the user to choose their own password ──
+  function checkPwSetup(user){
+    tkJsonp({action:'pwStatus',username:user.name||''},function(res){
+      if(res&&res.result==='success'&&res.needsSetup&&currentUser&&currentUser.name===user.name)openPwChange(true);
+      else pwTempPw='';
+    },function(){},15000);
+  }
+
+  /* ══════════════════════════════════════
+     STAY SIGNED IN (remember login on this device until logout)
+  ══════════════════════════════════════ */
+  var SESSION_KEY='techmon_session_v1';
+  function saveSession(user){try{localStorage.setItem(SESSION_KEY,JSON.stringify({user:user,at:Date.now()}));}catch(e){}}
+  function clearSession(){try{localStorage.removeItem(SESSION_KEY);}catch(e){}}
+  function restoreSession(){
+    var data=null;
+    try{data=JSON.parse(localStorage.getItem(SESSION_KEY)||'null');}catch(e){}
+    if(!data||!data.user||!data.user.name)return;
+    var overlay=document.getElementById('loginOverlay');
+    overlay.classList.add('hidden');
+    loginSuccess._silent=true;
+    try{loginSuccess(data.user);}catch(e){clearSession();overlay.classList.remove('hiding','hidden');}
+    loginSuccess._silent=false;
+  }
+
+  /* ══════════════════════════════════════
+     TOOL KEEPER — COUNT / LIST / REQUEST
+  ══════════════════════════════════════ */
+  var TK={enabled:false,isKeeper:false,plant:'',inv:[],invByKey:{},count:{},parts:[],partsByKey:{},req:null,countFilter:'all',submitting:false,countTimer:null,reqTimer:null};
+
+  function tkEsc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function tkNum(v){if(v===''||v==null)return null;var n=parseFloat(String(v).replace(/,/g,''));return isNaN(n)?null:n;}
+  function tkRound(n){return Math.round(n*1000)/1000;}
+  function tkFmt(n){if(n==null)return '—';return tkRound(n).toLocaleString('en-PH',{maximumFractionDigits:3});}
+  function tkUserKey(){return currentUser?String(currentUser.username||currentUser.name||'user').toLowerCase().replace(/\s+/g,'_'):'anon';}
+  function tkLsKey(kind){return 'techmon_tk_'+kind+'_'+tkUserKey()+'_'+(TK.plant||'none');}
+  function tkLsGet(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):null;}catch(e){return null;}}
+  function tkLsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}}
+  function tkLsDel(k){try{localStorage.removeItem(k);}catch(e){}}
+  function tkClock(){var d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());}
+  function tkStamp(){var d=new Date();return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'-'+pad(d.getHours())+pad(d.getMinutes())+pad(d.getSeconds());}
+  function tkHash(str){var h=5381;for(var i=0;i<str.length;i++){h=((h<<5)+h+str.charCodeAt(i))|0;}return (h>>>0).toString(36);}
+
+  // JSONP with a unique callback name (safe for back-to-back calls)
+  var tkCbSeq=0;
+  function tkJsonp(params,onOk,onErr,ms){
+    var cb='tkCb_'+Date.now()+'_'+(++tkCbSeq),s=document.createElement('script'),done=false;
+    var timer=setTimeout(function(){if(done)return;done=true;cleanup();onErr&&onErr('Timeout');},ms||15000);
+    function cleanup(){clearTimeout(timer);window[cb]=function(){};if(s.parentNode)s.parentNode.removeChild(s);}
+    window[cb]=function(res){if(done)return;done=true;cleanup();onOk&&onOk(res||{});};
+    s.onerror=function(){if(done)return;done=true;cleanup();onErr&&onErr('Network error');};
+    params.callback=cb;
+    s.src=SCRIPT_URL+'?'+Object.keys(params).map(function(k){return encodeURIComponent(k)+'='+encodeURIComponent(params[k]);}).join('&');
+    document.head.appendChild(s);
+  }
+  // Split rows into chunks that keep each GET URL short enough for Apps Script
+  function tkChunk(items,maxLen){
+    var chunks=[],cur=[],len=0;
+    items.forEach(function(it){var l=encodeURIComponent(JSON.stringify(it)).length+3;if(cur.length&&len+l>maxLen){chunks.push(cur);cur=[];len=0;}cur.push(it);len+=l;});
+    if(cur.length)chunks.push(cur);
+    return chunks;
+  }
+  function tkSendChunks(base,chunks,onProgress,onDone,onErr){
+    var i=0,tries=0,notFound=[];
+    function next(){
+      if(i>=chunks.length){onDone(notFound);return;}
+      var p={};for(var k in base)p[k]=base[k];
+      p.chunk=i;p.chunks=chunks.length;p.items=JSON.stringify(chunks[i]);
+      tkJsonp(p,function(res){if(res.result==='success'){if(res.notFound&&res.notFound.length)notFound=notFound.concat(res.notFound);i++;tries=0;onProgress&&onProgress(i,chunks.length);next();}else fail(res.message||'Server error');},fail,25000);
+    }
+    function fail(msg){if(tries<2){tries++;setTimeout(next,900*tries);}else onErr(msg);}
+    next();
+  }
+  function tkSetBtn(id,busy,html){var b=document.getElementById(id);b.disabled=!!busy;b.innerHTML=html;}
+
+  // ── role / login hooks ──
+  function tkOnLogin(user){
+    var role=String(user.role||'').toUpperCase().replace(/[\s_-]/g,'');
+    TK.isKeeper=role==='TOOLKEEPER';
+    TK.enabled=TK.isKeeper||role==='SUPER';
+    document.querySelectorAll('.tk-tab').forEach(function(b){b.style.display=TK.enabled?'':'none';});
+    if(!TK.enabled)return;
+    document.querySelectorAll('.tk-name-val').forEach(function(el){el.textContent=user.name||'—';});
+    if(TK.isKeeper){
+      document.getElementById('badgeName').innerHTML=tkEsc(user.name)+'<span class="tk-role-badge">TOOL KEEPER</span>';
+      PANELS.forEach(function(p){if(p.indexOf('tk')!==0){var b=document.getElementById('tab-'+p);if(b)b.style.display='none';}});
+      switchTab('tkcount');
+    }
+    document.querySelectorAll('.tk-plant-sel').forEach(function(sel){sel.disabled=TK.isKeeper&&!!user.plant;});
+    tkSetPlant(user.plant||'');
+    tkCalcSticky();
+  }
+  function tkOnLogout(){
+    TK.enabled=false;TK.isKeeper=false;TK.plant='';TK.inv=[];TK.parts=[];TK.count={};TK.req=null;
+    document.querySelectorAll('.tk-tab').forEach(function(b){b.style.display='none';});
+    document.querySelectorAll('.tk-plant-sel').forEach(function(sel){sel.disabled=false;sel.selectedIndex=0;});
+    document.getElementById('tkCountList').innerHTML='<div class="tk-empty">Select a plant to load the inventory...</div>';
+    document.getElementById('tkPartList').innerHTML='<div class="tk-empty">Select a plant in the COUNT tab to load the spare part list...</div>';
+    document.body.classList.remove('tk-bar-on');
+    setTimeout(function(){switchTab('electrical');},0);
+  }
+  function tkOnTabShown(id){
+    document.body.classList.toggle('tk-bar-on',id==='tkcount'||id==='tkreq');
+    if(id.indexOf('tk')===0)tkCalcSticky();
+    if(id==='tkreq')tkRenderReq();
+  }
+  function tkCalcSticky(){
+    var nav=document.querySelector('.tab-nav-wrap');if(!nav)return;
+    var top=parseFloat(getComputedStyle(nav).top)||98;
+    document.documentElement.style.setProperty('--tk-top',(top+nav.offsetHeight)+'px');
+  }
+  window.addEventListener('resize',tkCalcSticky);
+
+  function tkSetPlant(plant){
+    TK.plant=plant||'';
+    document.querySelectorAll('.tk-plant-sel').forEach(function(sel){sel.value=TK.plant;if(!TK.plant)sel.selectedIndex=0;});
+    TK.inv=[];TK.invByKey={};TK.parts=[];TK.partsByKey={};
+    TK.count=((tkLsGet(tkLsKey('count'))||{}).items)||{};
+    TK.req=tkLoadReq();
+    tkRenderReq();
+    tkShowSync(null);
+    if(!TK.plant){tkUpdateProgress();return;}
+    tkLoadInventory();
+    tkLoadParts();
+  }
+
+  /* ───────── COUNT ───────── */
+  function tkNormalize(items,qtyField){
+    var seen={};
+    return (items||[]).map(function(it,i){
+      var code=String(it.code||'').trim(),key=code||('ROW'+i+'-'+String(it.description||'').slice(0,20));
+      if(seen[key]){seen[key]++;key=key+'#'+seen[key];}else seen[key]=1;
+      return {key:key,code:code,description:String(it.description||''),uom:String(it.uom||''),qty:tkNum(it[qtyField]),location:String(it.location||''),category:String(it.category||''),specs:String(it.specs||''),global:tkNum(it.global),safety:tkNum(it.safety)};
+    });
+  }
+  function tkLoadInventory(){
+    var list=document.getElementById('tkCountList'),plant=TK.plant,cacheKey='techmon_tk_invcache_'+plant;
+    var cached=tkLsGet(cacheKey);
+    if(cached&&cached.items){tkSetInventory(cached.items);tkCountNote('Showing saved list · refreshing...');}
+    else list.innerHTML='<div class="tk-empty">Loading '+tkEsc(plant)+' inventory...</div>';
+    tkJsonp({action:'getSapInventory',plant:plant},function(res){
+      if(TK.plant!==plant)return;
+      if(res.result==='success'&&res.items){tkLsSet(cacheKey,{items:res.items,at:Date.now()});tkSetInventory(res.items);tkCountNote('');tkShowSync(res.sync);}
+      else if(!cached)list.innerHTML='<div class="tk-empty">'+tkEsc(res.message||'No inventory found for '+plant+'.')+'<br><button type="button" class="tk-link-btn" onclick="tkLoadInventory()">Retry</button></div>';
+      else tkCountNote('Could not refresh list · showing saved copy');
+    },function(){
+      if(TK.plant!==plant)return;
+      if(!cached)list.innerHTML='<div class="tk-empty">Failed to load inventory.<br><button type="button" class="tk-link-btn" onclick="tkLoadInventory()">Retry</button></div>';
+      else tkCountNote('Offline · showing saved copy of the list');
+    });
+  }
+  function tkSetInventory(items){
+    TK.inv=tkNormalize(items,'sap_qty');TK.invByKey={};
+    TK.inv.forEach(function(it){TK.invByKey[it.key]=it;});
+    tkRenderCount();
+  }
+  function tkRenderCount(){
+    var list=document.getElementById('tkCountList');
+    if(!TK.inv.length){list.innerHTML='<div class="tk-empty">No inventory items for '+tkEsc(TK.plant)+' yet.</div>';tkUpdateProgress();return;}
+    var html=TK.inv.map(function(it){
+      var d=TK.count[it.key]||{};
+      var meta=[it.code?'<span class="code">'+tkEsc(it.code)+'</span>':'',it.uom?tkEsc(it.uom):'',it.safety?'Safety stock: '+tkFmt(it.safety):'',it.location?'📍 '+tkEsc(it.location):'',it.category?tkEsc(it.category):''].filter(Boolean).join(' · ');
+      var search=(it.code+' '+it.description+' '+it.location+' '+it.category).toLowerCase();
+      return '<div class="tk-item" data-key="'+tkEsc(it.key)+'" data-search="'+tkEsc(search)+'">'+
+        '<div class="tk-item-name">'+tkEsc(it.description||it.code)+'</div>'+
+        (meta?'<div class="tk-item-meta">'+meta+'</div>':'')+
+        '<div class="tk-count-row">'+
+          '<div class="tk-cell"><label>SAP Qty</label><div class="tk-box">'+tkFmt(it.qty)+'</div></div>'+
+          '<div class="tk-cell"><label>Actual Count</label><input type="number" class="tk-actual" inputmode="decimal" step="any" min="0" placeholder="0" value="'+tkEsc(d.actual==null?'':d.actual)+'"/></div>'+
+          '<div class="tk-cell"><label>Variance</label><div class="tk-box tk-var">—</div></div>'+
+        '</div>'+
+        '<input type="text" class="tk-remarks" placeholder="Remarks — where is this item being used?" value="'+tkEsc(d.remarks||'')+'"/>'+
+      '</div>';
+    }).join('');
+    list.innerHTML=html;
+    list.querySelectorAll('.tk-item').forEach(tkPaintCard);
+    tkUpdateProgress();tkFilterCount();
+  }
+  function tkVariance(it){var d=TK.count[it.key];var a=d?tkNum(d.actual):null;if(a===null||it.qty===null)return null;return tkRound(a-it.qty);}
+  function tkPaintCard(card){
+    var it=TK.invByKey[card.dataset.key];if(!it)return;
+    var d=TK.count[it.key]||{},a=tkNum(d.actual),v=tkVariance(it),box=card.querySelector('.tk-var');
+    card.classList.toggle('counted',a!==null&&(v===0||v===null));
+    card.classList.toggle('var-short',v!==null&&v<0);
+    card.classList.toggle('var-over',v!==null&&v>0);
+    card.classList.toggle('need-remark',v!==null&&v!==0&&!String(d.remarks||'').trim());
+    box.className='tk-box tk-var'+(v===null?'':v===0?' zero':v<0?' short':' over');
+    box.textContent=v===null?'—':(v>0?'+':'')+tkFmt(v);
+  }
+  // one delegated listener for all count inputs
+  document.getElementById('tkCountList').addEventListener('input',function(e){
+    var card=e.target.closest('.tk-item');if(!card)return;
+    var key=card.dataset.key,d=TK.count[key]||{};
+    if(e.target.classList.contains('tk-actual'))d.actual=e.target.value;
+    else if(e.target.classList.contains('tk-remarks'))d.remarks=e.target.value;
+    else return;
+    if((d.actual===''||d.actual==null)&&!String(d.remarks||'').trim())delete TK.count[key];else TK.count[key]=d;
+    tkPaintCard(card);tkUpdateProgress();tkQueueCountSave();
+  });
+  function tkQueueCountSave(){clearTimeout(TK.countTimer);tkCountNote('Saving...');TK.countTimer=setTimeout(tkSaveCountDraft,400);}
+  function tkSaveCountDraft(){
+    clearTimeout(TK.countTimer);TK.countTimer=null;
+    if(!TK.plant)return;
+    var ok=tkLsSet(tkLsKey('count'),{items:TK.count,updated:Date.now()});
+    tkCountNote(ok?'Progress saved on this device · '+tkClock()+' — not yet submitted':'⚠ Could not save on this device (storage full?)');
+  }
+  function tkCountNote(msg){var el=document.getElementById('tkCountSaved');el.innerHTML=msg?'<span class="dot"></span>'+tkEsc(msg):'';}
+  function tkStats(){
+    var s={total:TK.inv.length,counted:0,match:0,short:0,over:0};
+    TK.inv.forEach(function(it){var d=TK.count[it.key];if(!d||tkNum(d.actual)===null)return;s.counted++;var v=tkVariance(it);if(v===null||v===0)s.match++;else if(v<0)s.short++;else s.over++;});
+    return s;
+  }
+  function tkUpdateProgress(){
+    var s=tkStats(),pct=s.total?Math.round(s.counted/s.total*100):0;
+    function set(id,v){var el=document.getElementById(id);if(el)el.textContent=v;}
+    set('tkProgCounted',s.counted);set('tkProgTotal',s.total);set('tkProgPct',pct+'%');
+    set('tkStatLeft',s.total-s.counted);set('tkStatMatch',s.match);set('tkStatShort',s.short);set('tkStatOver',s.over);
+    set('tkFAll',s.total);set('tkFTodo',s.total-s.counted);set('tkFDone',s.counted);set('tkFVar',s.short+s.over);
+    set('tkMiniTxt',s.counted+' / '+s.total+' · '+pct+'%');
+    set('tkCountBtnSub',s.total?'('+s.counted+'/'+s.total+')':'');
+    ['tkProgFill','tkMiniFill'].forEach(function(id){var f=document.getElementById(id);f.style.width=pct+'%';f.classList.toggle('done',s.total>0&&s.counted===s.total);});
+  }
+  function tkSetCountFilter(f){
+    TK.countFilter=f;
+    document.querySelectorAll('#tkCountFilters .tk-chip').forEach(function(c){c.classList.toggle('active',c.dataset.f===f);});
+    tkFilterCount();
+  }
+  function tkFilterCount(){
+    var inp=document.getElementById('tkCountSearch'),q=inp.value.trim().toLowerCase(),words=q?q.split(/\s+/):[],shown=0;
+    document.getElementById('tkCountClear').classList.toggle('show',!!q);
+    document.querySelectorAll('#tkCountList .tk-item').forEach(function(card){
+      var it=TK.invByKey[card.dataset.key],d=TK.count[card.dataset.key],counted=!!d&&tkNum(d.actual)!==null,v=it?tkVariance(it):null;
+      var ok=words.every(function(w){return card.dataset.search.indexOf(w)!==-1;});
+      if(ok&&TK.countFilter==='todo')ok=!counted;
+      if(ok&&TK.countFilter==='done')ok=counted;
+      if(ok&&TK.countFilter==='var')ok=v!==null&&v!==0;
+      card.style.display=ok?'':'none';if(ok)shown++;
+    });
+    document.getElementById('tkCountNoMatch').style.display=(TK.inv.length&&!shown)?'':'none';
+  }
+  function tkClearSearch(id){var el=document.getElementById(id);el.value='';el.dispatchEvent(new Event('input'));el.focus();}
+
+  function tkSubmitCount(){
+    if(TK.submitting)return;
+    if(!TK.plant){showToast('Select a plant first.',true);return;}
+    tkSaveCountDraft();
+    var rows=[],noRemark=0,varItems=0;
+    TK.inv.forEach(function(it){
+      var d=TK.count[it.key];if(!d)return;var a=tkNum(d.actual);if(a===null)return;
+      var v=tkVariance(it),rem=String(d.remarks||'').trim();
+      if(v!==null&&v!==0){varItems++;if(!rem)noRemark++;}
+      rows.push({code:it.code,desc:it.description,uom:it.uom,loc:it.location,sap:it.qty,actual:a,variance:v,remarks:rem});
+    });
+    if(!rows.length){showToast('Enter at least one actual count.',true);return;}
+    if(rows.length<TK.inv.length&&!confirm('Only '+rows.length+' of '+TK.inv.length+' items are counted.\n\nSubmit the count anyway?'))return;
+    if(noRemark&&!confirm(noRemark+' item(s) with a variance have no remarks.\n\nPress Cancel to add remarks, or OK to submit anyway.')){tkSetCountFilter('var');window.scrollTo({top:0,behavior:'smooth'});return;}
+    // Re-use the same Count ID when retrying an identical payload so the server can skip duplicates
+    var sig=tkHash(JSON.stringify(rows)),meta=tkLsGet(tkLsKey('countmeta'))||{};
+    var id=(meta.sig===sig&&meta.id)?meta.id:'CNT-'+TK.plant+'-'+tkStamp();
+    tkLsSet(tkLsKey('countmeta'),{id:id,sig:sig});
+    var now=new Date();
+    var base={type:'tool_count',count_id:id,timestamp:now.toISOString(),date:now.toLocaleDateString('en-PH'),time:now.toLocaleTimeString('en-PH'),plant:TK.plant,toolkeeper:currentUser?currentUser.name:'',total_items:TK.inv.length,counted_items:rows.length,variance_items:varItems};
+    var chunks=tkChunk(rows,4500),label=SEND_SVG+' SUBMIT COUNT <span class="tk-btn-sub" id="tkCountBtnSub"></span>';
+    TK.submitting=true;tkSetBtn('tkCountSubmitBtn',true,SPIN_SVG+' Sending...');
+    tkSendChunks(base,chunks,function(i,n){if(n>1)tkSetBtn('tkCountSubmitBtn',true,SPIN_SVG+' Sending '+i+'/'+n+'...');},function(notFound){
+      TK.submitting=false;
+      tkLsDel(tkLsKey('count'));tkLsDel(tkLsKey('countmeta'));TK.count={};
+      tkSetBtn('tkCountSubmitBtn',false,label);tkRenderCount();tkCountNote('');
+      showToast('Count submitted · '+rows.length+' items ('+id+')');
+      if(notFound&&notFound.length)setTimeout(function(){alert('Saved to the log, but '+notFound.length+' item(s) were not found in the plant\'s Spare parts Count sheet, so their FLOOR COUNT was not filled in:\n\n'+notFound.slice(0,20).join(', ')+(notFound.length>20?' ...':''));},400);
+      window.scrollTo({top:0,behavior:'smooth'});
+    },function(msg){
+      TK.submitting=false;tkSetBtn('tkCountSubmitBtn',false,label);tkUpdateProgress();
+      showToast('Not sent ('+msg+'). Your counts are saved — try again.',true);
+    });
+  }
+
+
+  // ── SBO last sync + "Sync SBO now" ──
+  function tkSyncText(t){return String(t||'').replace(/^Last (server )?sync( was)?:?\s*/i,'');}
+  function tkSyncDate(t){var m=String(t||'').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);return m?new Date(+m[3],+m[1]-1,+m[2]):null;}
+  function tkShowSync(sync){
+    var box=document.getElementById('tkSyncBox');
+    if(!sync){box.style.display='none';return;}
+    box.style.display='';
+    document.getElementById('tkSyncInv').textContent=tkSyncText(sync.inventory)||'unknown';
+    document.getElementById('tkSyncCount').textContent=tkSyncText(sync.count)||'unknown';
+    var d=tkSyncDate(sync.count),w=document.getElementById('tkSyncWarn');
+    var days=d?Math.floor((Date.now()-d.getTime())/864e5):null;
+    if(days!==null&&days>3){w.style.display='';w.textContent='⚠ Count sheet is '+days+' days old — sync the SBO before counting so you count against the latest SAP stock.';}
+    else w.style.display='none';
+  }
+  function tkSyncSbo(){
+    if(!TK.plant)return;
+    if(!confirm('Sync the '+TK.plant+' SBO workbook now?\n\nThis refreshes the SAP inventory in the count list. It can take a minute.'))return;
+    var btn=document.getElementById('tkSyncBtn');btn.disabled=true;btn.textContent='Syncing... (can take a minute)';
+    tkJsonp({action:'syncSbo',plant:TK.plant,what:'count',by:currentUser?currentUser.name:''},function(res){
+      btn.disabled=false;btn.textContent='⟳ Sync SBO now';
+      if(res.result==='success'){showToast('SBO synced — reloading list');tkShowSync(res.sync);tkLoadInventory();}
+      else showToast(res.message||'Sync failed',true);
+    },function(msg){btn.disabled=false;btn.textContent='⟳ Sync SBO now';showToast('Sync failed ('+msg+')',true);},330000);
+  }
+
+  /* ───────── SPARE PART LIST ───────── */
+  function tkLoadParts(){
+    var list=document.getElementById('tkPartList'),plant=TK.plant,cacheKey='techmon_tk_partscache_'+plant;
+    var cached=tkLsGet(cacheKey);
+    if(cached&&cached.items)tkSetParts(cached.items);
+    else list.innerHTML='<div class="tk-empty">Loading spare part list...</div>';
+    tkJsonp({action:'getSpareParts',plant:plant},function(res){
+      if(TK.plant!==plant)return;
+      if(res.result==='success'&&res.items){tkLsSet(cacheKey,{items:res.items,at:Date.now()});tkSetParts(res.items);}
+      else if(!cached)list.innerHTML='<div class="tk-empty">'+tkEsc(res.message||'No spare parts listed for '+plant+'.')+'<br><button type="button" class="tk-link-btn" onclick="tkLoadParts()">Retry</button></div>';
+    },function(){
+      if(TK.plant!==plant)return;
+      if(!cached)list.innerHTML='<div class="tk-empty">Failed to load spare parts.<br><button type="button" class="tk-link-btn" onclick="tkLoadParts()">Retry</button></div>';
+    });
+  }
+  function tkSetParts(items){
+    TK.parts=tkNormalize(items,'stock');TK.partsByKey={};
+    TK.parts.forEach(function(p){TK.partsByKey[p.key]=p;});
+    var list=document.getElementById('tkPartList');
+    if(!TK.parts.length){list.innerHTML='<div class="tk-empty">No spare parts listed for '+tkEsc(TK.plant)+'.</div>';return;}
+    list.innerHTML=TK.parts.map(function(p){
+      var meta=[p.code?'<span class="code">'+tkEsc(p.code)+'</span>':'',p.uom?tkEsc(p.uom):'',p.qty!==null?tkEsc(TK.plant)+' stock: '+tkFmt(p.qty):'',p.global!==null?'Global: '+tkFmt(p.global):'',p.specs?tkEsc(p.specs):'',p.location?'📍 '+tkEsc(p.location):''].filter(Boolean).join(' · ');
+      return '<div class="tk-part" data-key="'+tkEsc(p.key)+'" data-search="'+tkEsc((p.code+' '+p.description+' '+p.specs+' '+p.location+' '+p.category).toLowerCase())+'">'+
+        '<div class="tk-part-main"><div class="tk-item-name">'+tkEsc(p.description||p.code)+'</div>'+(meta?'<div class="tk-item-meta">'+meta+'</div>':'')+'<div class="tk-part-held">✓ Held for request</div></div>'+
+        '<button type="button" class="tk-add-btn" data-act="toggle">+</button></div>';
+    }).join('');
+    tkPaintParts();tkFilterList();
+  }
+  function tkPaintParts(){
+    document.querySelectorAll('#tkPartList .tk-part').forEach(function(card){
+      var held=TK.req&&TK.req.list[card.dataset.key];
+      card.classList.toggle('in-cart',!!held);
+      card.querySelector('.tk-add-btn').textContent=held?'✓':'+';
+      if(held)card.querySelector('.tk-part-held').textContent='✓ Held for request · qty '+held.qty;
+    });
+  }
+  function tkFilterList(){
+    var q=document.getElementById('tkListSearch').value.trim().toLowerCase(),words=q?q.split(/\s+/):[],shown=0;
+    document.getElementById('tkListClear').classList.toggle('show',!!q);
+    document.querySelectorAll('#tkPartList .tk-part').forEach(function(card){
+      var ok=words.every(function(w){return card.dataset.search.indexOf(w)!==-1;});
+      card.style.display=ok?'':'none';if(ok)shown++;
+    });
+    document.getElementById('tkListNoMatch').style.display=(TK.parts.length&&!shown)?'':'none';
+  }
+  function tkHoldPart(key,toggle){
+    var p=TK.partsByKey[key];if(!p||!TK.req)return;
+    if(TK.req.list[key]){
+      if(toggle){delete TK.req.list[key];showToast('Removed from request');}
+      else{showToast('Already held · edit qty in REQUEST');return;}
+    } else {
+      TK.req.list[key]={code:p.code,description:p.description,uom:p.uom,qty:1,note:''};
+      if(navigator.vibrate)try{navigator.vibrate(30);}catch(e){}
+      showToast('Held for request: '+(p.description||p.code).slice(0,32));
+    }
+    tkSaveReq();tkPaintParts();tkUpdateReqBadge();
+  }
+  // press-and-hold (long press) + tap on the "+" button
+  (function(){
+    var list=document.getElementById('tkPartList'),timer=null,card=null,sx=0,sy=0,fired=false;
+    function cancel(){clearTimeout(timer);timer=null;if(card)card.classList.remove('holding');card=null;}
+    list.addEventListener('pointerdown',function(e){
+      if(e.target.closest('.tk-add-btn'))return;
+      var c=e.target.closest('.tk-part');if(!c)return;
+      cancel();card=c;sx=e.clientX;sy=e.clientY;fired=false;c.classList.add('holding');
+      timer=setTimeout(function(){fired=true;var k=card.dataset.key;cancel();tkHoldPart(k,false);},500);
+    });
+    list.addEventListener('pointermove',function(e){if(timer&&(Math.abs(e.clientX-sx)>10||Math.abs(e.clientY-sy)>10))cancel();});
+    ['pointerup','pointercancel','pointerleave'].forEach(function(ev){list.addEventListener(ev,cancel);});
+    list.addEventListener('contextmenu',function(e){if(e.target.closest('.tk-part'))e.preventDefault();});
+    list.addEventListener('click',function(e){
+      var b=e.target.closest('.tk-add-btn');if(!b)return;
+      tkHoldPart(b.closest('.tk-part').dataset.key,true);
+    });
+  })();
+  function tkRequestFromSearch(){
+    var q=document.getElementById('tkListSearch').value.trim();
+    tkAddExtra(q);switchTab('tkreq');
+  }
+
+  /* ───────── REQUEST ───────── */
+  function tkBlankReq(){return {list:{},extra:[],neededBy:'',purpose:'',priority:'Routine',seq:0};}
+  function tkLoadReq(){var r=tkLsGet(tkLsKey('req'));if(!r||typeof r!=='object')return tkBlankReq();var b=tkBlankReq();for(var k in b)if(r[k]==null)r[k]=b[k];return r;}
+  function tkSaveReq(){if(!TK.plant||!TK.req)return;var ok=tkLsSet(tkLsKey('req'),TK.req);var el=document.getElementById('tkReqSaved');el.innerHTML=ok?'<span class="dot"></span>Draft saved on this device · '+tkClock():'';}
+  function tkQueueReqSave(){clearTimeout(TK.reqTimer);TK.reqTimer=setTimeout(tkSaveReq,400);}
+  function tkReqField(f,v){if(!TK.req)return;TK.req[f]=v;tkQueueReqSave();}
+  function tkReqItemCount(){if(!TK.req)return 0;return Object.keys(TK.req.list).length+TK.req.extra.length;}
+  function tkUpdateReqBadge(){
+    var n=tkReqItemCount(),b=document.getElementById('tkReqBadge');
+    b.textContent=n;b.style.display=n?'':'none';
+    document.getElementById('tkReqBtnSub').textContent=n?'('+n+' item'+(n>1?'s':'')+')':'';
+  }
+  function tkRenderReq(){
+    var r=TK.req||tkBlankReq();
+    document.getElementById('tkReqNeededBy').value=r.neededBy||'';
+    document.getElementById('tkReqPurpose').value=r.purpose||'';
+    document.getElementById('tkReqPriority').value=r.priority||'Routine';
+    var keys=Object.keys(r.list),lw=document.getElementById('tkReqListItems');
+    document.getElementById('tkReqListCount').textContent=keys.length?'('+keys.length+')':'';
+    lw.innerHTML=keys.length?keys.map(function(k){
+      var it=r.list[k];
+      return '<div class="tk-line" data-key="'+tkEsc(k)+'"><div class="tk-line-top">'+
+        '<div class="tk-part-main"><div class="tk-item-name">'+tkEsc(it.description||it.code)+'</div><div class="tk-item-meta">'+(it.code?'<span class="code">'+tkEsc(it.code)+'</span>':'')+(it.uom?' · '+tkEsc(it.uom):'')+'</div></div>'+
+        '<div class="tk-qty"><label>Qty</label><input type="number" data-f="qty" min="1" step="any" inputmode="decimal" value="'+tkEsc(it.qty)+'"/></div>'+
+        '<button type="button" class="del-btn" data-act="del-list"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg></button>'+
+        '</div><input type="text" data-f="note" placeholder="Note (optional)" value="'+tkEsc(it.note||'')+'"/></div>';
+    }).join(''):'<div class="tk-empty" style="padding:1rem;">No items held yet. Press and hold a spare part in the LIST tab.<br><button type="button" class="tk-link-btn" onclick="switchTab(\'tklist\')">Open LIST →</button></div>';
+    var ew=document.getElementById('tkReqExtraItems');
+    ew.innerHTML=r.extra.map(function(it,i){
+      return '<div class="device-card" data-id="'+it.id+'" style="margin-bottom:.7rem;"><div class="device-card-header"><div class="device-num">New Item '+(i+1)+'</div>'+
+        '<button type="button" class="del-btn" data-act="del-extra"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg></button></div>'+
+        '<div class="device-card-body">'+
+        '<div class="field"><label>Item Name <span class="required">*</span></label><input type="text" data-f="item" placeholder="e.g. Bearing 6205-2RS" value="'+tkEsc(it.item)+'"/></div>'+
+        '<div class="field"><label>Specifications</label><input type="text" data-f="specs" placeholder="Brand, size, model..." value="'+tkEsc(it.specs)+'"/></div>'+
+        '<div class="row-2"><div class="field"><label>Quantity</label><input type="number" data-f="qty" min="1" step="any" inputmode="decimal" value="'+tkEsc(it.qty)+'"/></div>'+
+        '<div class="field"><label>Unit</label><select data-f="unit">'+['pcs','sets','kg','liters','meters','boxes','rolls','pairs'].map(function(u){return '<option'+(u===it.unit?' selected':'')+'>'+u+'</option>';}).join('')+'</select></div></div>'+
+        '<div class="field"><label>Reason / Where it will be used</label><input type="text" data-f="reason" placeholder="e.g. Hammer Mill #2 motor" value="'+tkEsc(it.reason)+'"/></div>'+
+        '</div></div>';
+    }).join('');
+    tkUpdateReqBadge();
+  }
+  function tkAddExtra(name){
+    if(!TK.req)TK.req=tkBlankReq();
+    TK.req.seq=(TK.req.seq||0)+1;
+    TK.req.extra.push({id:TK.req.seq,item:typeof name==='string'?name:'',specs:'',qty:1,unit:'pcs',reason:''});
+    tkSaveReq();tkRenderReq();
+    var cards=document.querySelectorAll('#tkReqExtraItems .device-card');
+    if(cards.length){var last=cards[cards.length-1];setTimeout(function(){last.scrollIntoView({behavior:'smooth',block:'center'});},50);}
+  }
+  function tkReqInput(e){
+    if(!TK.req)return;var f=e.target.dataset.f;if(!f)return;
+    var line=e.target.closest('.tk-line'),card=e.target.closest('.device-card');
+    if(line){var it=TK.req.list[line.dataset.key];if(it)it[f]=e.target.value;}
+    else if(card){var id=Number(card.dataset.id);TK.req.extra.forEach(function(x){if(x.id===id)x[f]=e.target.value;});}
+    tkQueueReqSave();if(line&&f==='qty')tkPaintParts();
+  }
+  ['tkReqListItems','tkReqExtraItems'].forEach(function(id){
+    var el=document.getElementById(id);
+    el.addEventListener('input',tkReqInput);el.addEventListener('change',tkReqInput);
+    el.addEventListener('click',function(e){
+      var b=e.target.closest('[data-act]');if(!b||!TK.req)return;
+      if(b.dataset.act==='del-list'){delete TK.req.list[b.closest('.tk-line').dataset.key];tkPaintParts();}
+      else if(b.dataset.act==='del-extra'){var cid=Number(b.closest('.device-card').dataset.id);TK.req.extra=TK.req.extra.filter(function(x){return x.id!==cid;});}
+      else return;
+      tkSaveReq();tkRenderReq();
+    });
+  });
+
+  function tkSubmitRequest(){
+    if(TK.submitting)return;
+    var r=TK.req;
+    if(!TK.plant){showToast('Select a plant first.',true);return;}
+    if(!r||!tkReqItemCount()){showToast('Add at least one item.',true);return;}
+    if(!String(r.neededBy||'').trim()){showToast('Enter the name of the person who needs it.',true);document.getElementById('tkReqNeededBy').focus();return;}
+    var items=[],bad=false;
+    Object.keys(r.list).forEach(function(k){var it=r.list[k];items.push({source:'LIST',code:it.code,item:it.description,specs:'',qty:tkNum(it.qty)||1,unit:it.uom,remarks:it.note||''});});
+    r.extra.forEach(function(it){if(!String(it.item||'').trim())bad=true;items.push({source:'NEW',code:'',item:String(it.item||'').trim(),specs:it.specs||'',qty:tkNum(it.qty)||1,unit:it.unit||'pcs',remarks:it.reason||''});});
+    if(bad){showToast('Every new item needs a name.',true);return;}
+    var now=new Date(),id='REQ-'+TK.plant+'-'+tkStamp();
+    var base={type:'tool_request',request_id:id,timestamp:now.toISOString(),date:now.toLocaleDateString('en-PH'),time:now.toLocaleTimeString('en-PH'),plant:TK.plant,toolkeeper:currentUser?currentUser.name:'',needed_by:String(r.neededBy).trim(),priority:r.priority||'Routine',purpose:r.purpose||''};
+    var label=SEND_SVG+' SUBMIT REQUEST <span class="tk-btn-sub" id="tkReqBtnSub"></span>';
+    TK.submitting=true;tkSetBtn('tkReqSubmitBtn',true,SPIN_SVG+' Sending...');
+    tkSendChunks(base,tkChunk(items,4500),null,function(){
+      TK.submitting=false;
+      TK.req=tkBlankReq();TK.req.priority=r.priority||'Routine';tkSaveReq();
+      tkSetBtn('tkReqSubmitBtn',false,label);tkRenderReq();tkPaintParts();
+      document.getElementById('tkReqSaved').innerHTML='';
+      showToast('Request sent · '+items.length+' item'+(items.length>1?'s':'')+' for '+base.needed_by);
+      window.scrollTo({top:0,behavior:'smooth'});
+    },function(msg){
+      TK.submitting=false;tkSetBtn('tkReqSubmitBtn',false,label);tkUpdateReqBadge();
+      showToast('Not sent ('+msg+'). Your request is saved — try again.',true);
+    });
+  }
+
+  // flush pending drafts if the app is closed/hidden mid-typing
+  function tkFlush(){if(TK.countTimer)tkSaveCountDraft();if(TK.reqTimer){clearTimeout(TK.reqTimer);TK.reqTimer=null;tkSaveReq();}}
+  window.addEventListener('pagehide',tkFlush);
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')tkFlush();});
+
+
+  /* ══════════════════════════════════════
+     DASHBOARD — SUPER only. Spare Count first; other monitorings later.
+  ══════════════════════════════════════ */
+  var DB={data:null,plant:'',varFilter:'all',reqFilter:'Pending',sortKey:'abs',sortDir:-1,loadedAt:0,loading:false};
+  var dbVarLimit=50;
+  function dbOnLogin(user){
+    var isSuper=String(user.role||'').toUpperCase()==='SUPER';
+    document.getElementById('tab-dash').style.display=isSuper?'':'none';
+  }
+  function dbOnShow(){ if(!DB.data||Date.now()-DB.loadedAt>5*60*1000) dbLoad(); }
+  function dbLoad(){
+    if(DB.loading)return; DB.loading=true;
+    var btn=document.getElementById('dbRefresh');btn.classList.add('busy');
+    tkJsonp({action:'getSpareDashboard'},function(res){
+      DB.loading=false;btn.classList.remove('busy');
+      if(res.result!=='success'){document.getElementById('dbPlants').innerHTML='<div class="card"><div class="db-err">'+tkEsc(res.message||'Could not load dashboard.')+'</div></div>';return;}
+      DB.data=res;DB.loadedAt=Date.now();
+      document.getElementById('dbUpdated').textContent='Updated '+tkClock();
+      dbRender();
+    },function(msg){
+      DB.loading=false;btn.classList.remove('busy');
+      if(!DB.data)document.getElementById('dbPlants').innerHTML='<div class="card"><div class="db-err">Failed to load ('+tkEsc(msg)+'). <button type="button" class="tk-link-btn" onclick="dbLoad()">Retry</button></div></div>';
+      else showToast('Refresh failed — showing last data.',true);
+    },45000);
+  }
+  function dbSetPlant(p){DB.plant=p;document.querySelectorAll('#dbPlantBar .tk-chip').forEach(function(c){c.classList.toggle('active',c.dataset.p===p);});dbVarLimit=50;dbRender();}
+  function dbSetVar(v){DB.varFilter=v;document.querySelectorAll('[data-v]').forEach(function(c){c.classList.toggle('active',c.dataset.v===v);});dbVarLimit=50;dbRenderVar();}
+  function dbSetReq(r){DB.reqFilter=r;document.querySelectorAll('[data-r]').forEach(function(c){c.classList.toggle('active',c.dataset.r===r);});dbRenderReq();}
+  function dbSort(k){if(DB.sortKey===k)DB.sortDir*=-1;else{DB.sortKey=k;DB.sortDir=(k==='abs'||k==='sap'||k==='floor')?-1:1;}dbRenderVar();}
+  function dbPlants(){return (DB.data?DB.data.plants:[]).filter(function(p){return !DB.plant||p.plant===DB.plant;});}
+  function dbPct(a,b){return b?Math.round(a/b*1000)/10:0;}
+  function dbRender(){dbRenderPlants();dbRenderVar();dbRenderReq();}
+
+  function dbRenderPlants(){
+    var wrap=document.getElementById('dbPlants'),ps=dbPlants();
+    if(!ps.length){wrap.innerHTML='<div class="card"><div class="tk-empty">No plants configured.</div></div>';return;}
+    wrap.innerHTML=ps.map(function(p){
+      if(p.error)return '<div class="card"><div class="db-plant-name">'+tkEsc(p.plant)+'</div><div class="db-err">'+tkEsc(p.error)+'</div></div>';
+      var pct=dbPct(p.counted,p.total),acc=dbPct(p.matched,p.counted),left=p.total-p.counted;
+      function seg(n,color,label){if(!n)return '';return '<div style="flex:'+n+';background:'+color+'" title="'+label+': '+n+' item'+(n>1?'s':'')+' ('+dbPct(n,p.total)+'% of all items)"></div>';}
+      var last=(p.history&&p.history.length)?p.history[p.history.length-1]:null;
+      return '<div class="card">'+
+        '<div class="db-plant-head"><div class="db-plant-name">'+tkEsc(p.plant)+'</div><div class="db-sync">'+tkEsc((p.lastSync||'').replace(/^Last server sync was /i,'SAP sync: '))+'</div></div>'+
+        '<div class="db-hero"><b>'+pct+'%</b><span>counted · '+p.counted+' of '+p.total+' items</span></div>'+
+        '<div class="tk-bar"><div class="tk-bar-fill'+(pct>=100?' done':'')+'" style="width:'+Math.min(100,pct)+'%"></div></div>'+
+        '<div class="db-seg" role="img" aria-label="Matched '+p.matched+', short '+p.short+', over '+p.over+', not counted '+left+'">'+
+          seg(p.matched,'var(--good)','Matched')+seg(p.short,'var(--crit)','Short')+seg(p.over,'var(--over)','Over')+seg(left,'var(--track)','Not counted')+'</div>'+
+        '<div class="db-legend"><span><i style="background:var(--good)"></i>Matched <b>'+p.matched+'</b></span><span><i style="background:var(--crit)"></i>Short <b>'+p.short+'</b></span><span><i style="background:var(--over)"></i>Over <b>'+p.over+'</b></span><span><i style="background:var(--track);border:1px solid var(--border)"></i>Not counted <b>'+left+'</b></span></div>'+
+        '<div class="db-tiles">'+
+          '<div class="db-tile"><b>'+acc+'%</b><span>Accuracy</span></div>'+
+          '<div class="db-tile"><b>'+(p.short+p.over)+'</b><span>Variance items</span></div>'+
+          '<div class="db-tile"><b>'+tkFmt(p.sapQty)+'</b><span>SAP qty</span></div>'+
+          '<div class="db-tile"><b>'+tkFmt(p.floorQty)+'</b><span>Floor qty</span></div>'+
+        '</div>'+
+        (last?'<div class="db-last">Last app count: <b>'+tkEsc(last.date+' '+last.time)+'</b> by <b>'+tkEsc(last.by)+'</b> · '+last.counted+'/'+last.total+' items</div>':'<div class="db-last">No count submitted from the app yet.</div>')+
+        dbHistSvg(p)+
+      '</div>';
+    }).join('');
+    dbBindTips(wrap);
+  }
+  function dbHistSvg(p){
+    var h=p.history||[];
+    if(h.length<2)return '';
+    var W=300,H=70,pl=26,pr=8,pt=8,pb=14,n=h.length;
+    function x(i){return pl+(W-pl-pr)*(n===1?0.5:i/(n-1));}
+    function y(v){return pt+(H-pt-pb)*(1-Math.min(100,Math.max(0,v))/100);}
+    var pts=h.map(function(d,i){return x(i).toFixed(1)+','+y(d.pct).toFixed(1);}).join(' ');
+    var grid=[0,50,100].map(function(v){return '<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="rgba(99,180,255,.12)" stroke-width="1"/><text x="'+(pl-5)+'" y="'+(y(v)+3)+'" text-anchor="end" font-size="8" fill="#7a8aaa">'+v+'%</text>';}).join('');
+    var dots=h.map(function(d,i){return '<circle class="pt" cx="'+x(i)+'" cy="'+y(d.pct)+'" r="4" fill="#06b6d4" stroke="#131929" stroke-width="2" data-tip="<b>'+tkEsc(d.pct)+'% counted</b><br>'+tkEsc(d.date+' '+d.time)+'<br>'+d.counted+'/'+d.total+' items · '+d.variance+' with variance<br>by '+tkEsc(d.by)+'"/>'+
+      '<circle class="pt" cx="'+x(i)+'" cy="'+y(d.pct)+'" r="12" fill="transparent" data-tip="<b>'+tkEsc(d.pct)+'% counted</b><br>'+tkEsc(d.date+' '+d.time)+'<br>'+d.counted+'/'+d.total+' items · '+d.variance+' with variance<br>by '+tkEsc(d.by)+'"/>';}).join('');
+    var lastD=h[n-1];
+    return '<div class="db-hist"><div class="db-hist-title">Coverage of last '+n+' app counts</div><svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="Percent counted per submission">'+grid+
+      '<polyline points="'+pts+'" fill="none" stroke="#06b6d4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>'+dots+
+      '<text x="'+(W-pr)+'" y="'+(H-2)+'" text-anchor="end" font-size="8" fill="#7a8aaa">'+tkEsc(lastD.date)+'</text><text x="'+pl+'" y="'+(H-2)+'" font-size="8" fill="#7a8aaa">'+tkEsc(h[0].date)+'</text></svg></div>';
+  }
+  function dbBindTips(root){
+    var tip=document.getElementById('dbTip');
+    root.querySelectorAll('[data-tip]').forEach(function(el){
+      function show(e){var t=e.touches?e.touches[0]:e;tip.innerHTML=el.getAttribute('data-tip');tip.style.display='block';var x=Math.min(t.clientX+12,window.innerWidth-tip.offsetWidth-8),y=t.clientY-tip.offsetHeight-12;tip.style.left=x+'px';tip.style.top=(y<8?t.clientY+16:y)+'px';}
+      el.addEventListener('mousemove',show);el.addEventListener('touchstart',show,{passive:true});
+      el.addEventListener('mouseleave',function(){tip.style.display='none';});
+    });
+    document.addEventListener('touchstart',function(e){if(!e.target.closest('[data-tip]'))tip.style.display='none';},{passive:true});
+  }
+
+  function dbRenderVar(){
+    var rows=[];
+    dbPlants().forEach(function(p){(p.variances||[]).forEach(function(v){var r={};for(var k in v)r[k]=v[k];r.plant=p.plant;r.abs=Math.abs(v.variance);rows.push(r);});});
+    var nShort=rows.filter(function(r){return r.variance<0;}).length;
+    document.getElementById('dbVAll').textContent=rows.length;document.getElementById('dbVShort').textContent=nShort;document.getElementById('dbVOver').textContent=rows.length-nShort;
+    if(DB.varFilter==='short')rows=rows.filter(function(r){return r.variance<0;});
+    if(DB.varFilter==='over')rows=rows.filter(function(r){return r.variance>0;});
+    var q=document.getElementById('dbVarSearch').value.trim().toLowerCase();
+    if(q){var w=q.split(/\s+/);rows=rows.filter(function(r){var hay=(r.code+' '+r.description+' '+r.remarks+' '+r.plant).toLowerCase();return w.every(function(x){return hay.indexOf(x)!==-1;});});}
+    var k=DB.sortKey,d=DB.sortDir;
+    rows.sort(function(a,b){var A=a[k],B=b[k];if(typeof A==='string')return A.localeCompare(B)*d;return ((A||0)-(B||0))*d;});
+    var body=document.getElementById('dbVarBody');
+    if(!rows.length){body.innerHTML='<tr><td colspan="6" class="tk-empty">'+(DB.data?'No variance items.':'Loading...')+'</td></tr>';document.getElementById('dbVarMore').style.display='none';return;}
+    body.innerHTML=rows.slice(0,dbVarLimit).map(function(r){
+      var cls=r.variance<0?'short':'over';
+      return '<tr><td>'+tkEsc(r.plant)+'</td><td><span class="code">'+tkEsc(r.code)+'</span><br>'+tkEsc(r.description)+'</td>'+
+        '<td class="num">'+tkFmt(r.sap)+'</td><td class="num">'+tkFmt(r.floor)+'</td>'+
+        '<td class="num"><span class="db-v '+cls+'">'+(r.variance<0?'▼ ':'▲ +')+tkFmt(r.variance)+'</span></td>'+
+        '<td class="db-rem">'+(r.remarks?tkEsc(r.remarks):'<span style="opacity:.5">—</span>')+'</td></tr>';
+    }).join('');
+    document.getElementById('dbVarMore').style.display=rows.length>dbVarLimit?'':'none';
+  }
+
+  function dbRenderReq(){
+    var all=(DB.data?DB.data.requests:[]).filter(function(r){return !DB.plant||r.plant===DB.plant;});
+    var pend=all.filter(function(r){return /pending/i.test(r.status);});
+    document.getElementById('dbRPend').textContent=pend.length;document.getElementById('dbRAll').textContent=all.length;
+    var list=DB.reqFilter?pend:all,el=document.getElementById('dbReqList');
+    if(!list.length){el.innerHTML='<div class="tk-empty" style="padding:1rem;">'+(DB.data?'No '+(DB.reqFilter?'pending ':'')+'requests.':'Loading...')+'</div>';return;}
+    el.innerHTML=list.map(function(r){
+      var pr=String(r.priority||'Routine');
+      return '<div class="db-req"><div class="db-req-top"><span class="db-req-who">'+tkEsc(r.neededBy||'—')+'</span>'+
+        '<span class="db-pill">'+tkEsc(r.plant)+'</span><span class="db-pill p-'+pr.toLowerCase()+'">'+tkEsc(pr)+'</span>'+
+        '<span class="db-pill '+(/pending/i.test(r.status)?'s-pending':'')+'">'+tkEsc(r.status)+'</span></div>'+
+        '<div class="db-req-meta">'+tkEsc(r.date+' '+r.time)+' · by '+tkEsc(r.keeper)+' · '+tkEsc(r.id)+'</div>'+
+        (r.purpose?'<div class="db-req-meta" style="color:var(--text);">'+tkEsc(r.purpose)+'</div>':'')+
+        '<ul>'+r.items.map(function(i){return '<li>'+tkEsc(i.qty)+' '+tkEsc(i.unit)+' — '+tkEsc(i.item)+(i.code?' <span>('+tkEsc(i.code)+')</span>':'')+(i.source==='NEW'?' <span>· not in list</span>':'')+(i.remarks?' <span>· '+tkEsc(i.remarks)+'</span>':'')+'</li>';}).join('')+'</ul></div>';
+    }).join('');
+  }
+
+  // Auto sign-in if this device has a remembered session
+  restoreSession();
 </script>
 </body>
 </html>
