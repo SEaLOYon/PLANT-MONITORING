@@ -387,6 +387,7 @@
   .db-refresh{height:34px;padding:0 .8rem;border-radius:8px;border:1px solid var(--border);background:var(--surface2);color:var(--accent2);font-family:Rajdhani,sans-serif;font-weight:700;font-size:.75rem;letter-spacing:.06em;cursor:pointer;display:flex;align-items:center;gap:6px;}
   .db-refresh svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2;}
   .db-refresh.busy svg{animation:spin 1s linear infinite;}
+  .tk-split{color:#fbbf24;font-weight:600;}
   .acct-card{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;padding:.8rem 1rem;}
   .acct-txt{flex:1;min-width:200px;display:flex;flex-direction:column;gap:2px;font-size:.8rem;color:var(--muted,#94a3b8);}
   .acct-txt b{color:var(--text,#e2e8f0);font-size:.9rem;}
@@ -2159,7 +2160,7 @@
     return (items||[]).map(function(it,i){
       var code=String(it.code||'').trim(),key=code||('ROW'+i+'-'+String(it.description||'').slice(0,20));
       if(seen[key]){seen[key]++;key=key+'#'+seen[key];}else seen[key]=1;
-      return {key:key,code:code,description:String(it.description||''),uom:String(it.uom||''),qty:tkNum(it[qtyField]),location:String(it.location||''),category:String(it.category||''),specs:String(it.specs||''),global:tkNum(it.global),safety:tkNum(it.safety)};
+      return {key:key,code:code,description:String(it.description||''),uom:String(it.uom||''),qty:tkNum(it[qtyField]),location:String(it.location||''),category:String(it.category||''),specs:String(it.specs||''),global:tkNum(it.global),safety:tkNum(it.safety),split:String(it.split||'')};
     });
   }
   function tkLoadInventory(){
@@ -2188,7 +2189,7 @@
     if(!TK.inv.length){list.innerHTML='<div class="tk-empty">No inventory items for '+tkEsc(TK.plant)+' yet.</div>';tkUpdateProgress();return;}
     var html=TK.inv.map(function(it){
       var d=TK.count[it.key]||{};
-      var meta=[it.code?'<span class="code">'+tkEsc(it.code)+'</span>':'',it.uom?tkEsc(it.uom):'',it.specs?tkEsc(it.specs):'',it.safety?'Safety stock: '+tkFmt(it.safety):'',it.location?'📍 '+tkEsc(it.location):'',it.category?tkEsc(it.category):''].filter(Boolean).join(' · ');
+      var meta=[it.code?'<span class="code">'+tkEsc(it.code)+'</span>':'',it.uom?tkEsc(it.uom):'',it.specs?tkEsc(it.specs):'',it.safety?'Safety stock: '+tkFmt(it.safety):'',it.split?'<span class="tk-split">SAP by warehouse: '+tkEsc(it.split)+'</span>':'',it.location?'📍 '+tkEsc(it.location):'',it.category?tkEsc(it.category):''].filter(Boolean).join(' · ');
       var search=(it.code+' '+it.description+' '+it.specs+' '+it.location+' '+it.category).toLowerCase();
       return '<div class="tk-item" data-key="'+tkEsc(it.key)+'" data-search="'+tkEsc(search)+'">'+
         '<div class="tk-item-name">'+tkEsc(it.description||it.code)+'</div>'+

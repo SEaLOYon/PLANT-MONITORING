@@ -1,6 +1,6 @@
 // TechMon Service Worker v2 — Pass-through for all external requests
 
-const CACHE = 'techmon-static-v11';
+const CACHE = 'techmon-static-v12';
 const STATIC_ASSETS = ['./index.html','./manifest.json','./icon-192.png','./icon-512.png','./favicon.png'];
 
 self.addEventListener('install', e => {
