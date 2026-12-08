@@ -142,6 +142,7 @@
   .submit-btn svg { width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2.5; }
   .toast { position:fixed; bottom:1.5rem; left:50%; transform:translateX(-50%) translateY(100px); background:var(--success); color:#fff; padding:.75rem 1.5rem; border-radius:50px; font-size:.88rem; font-weight:500; z-index:100; transition:transform .3s cubic-bezier(.34,1.56,.64,1); white-space:nowrap; box-shadow:0 4px 20px rgba(0,0,0,.4); }
   .toast.show { transform:translateX(-50%) translateY(0); }
+  .toast { opacity:0; pointer-events:none; } .toast.show { opacity:1; }
   .toast.error { background:var(--danger); }
   .login-overlay { position:fixed; inset:0; z-index:200; background:var(--bg); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1.5rem; transition:opacity .4s ease; }
   .login-overlay.hiding { opacity:0; pointer-events:none; }
@@ -388,6 +389,8 @@
   .db-refresh svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2;}
   .db-refresh.busy svg{animation:spin 1s linear infinite;}
   .tk-split{color:#fbbf24;font-weight:600;}
+  .tk-by{font-size:.68rem;color:#34d399;margin-top:4px;min-height:0;}
+  .tk-by:empty{display:none;}
   .acct-card{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;padding:.8rem 1rem;}
   .acct-txt{flex:1;min-width:200px;display:flex;flex-direction:column;gap:2px;font-size:.8rem;color:var(--muted,#94a3b8);}
   .acct-txt b{color:var(--text,#e2e8f0);font-size:.9rem;}
@@ -2087,12 +2090,12 @@
     return chunks;
   }
   function tkSendChunks(base,chunks,onProgress,onDone,onErr){
-    var i=0,tries=0,notFound=[];
+    var i=0,tries=0,notFound=[],epoch='';
     function next(){
-      if(i>=chunks.length){onDone(notFound);return;}
+      if(i>=chunks.length){onDone(notFound,epoch);return;}
       var p={};for(var k in base)p[k]=base[k];
       p.chunk=i;p.chunks=chunks.length;p.items=JSON.stringify(chunks[i]);
-      tkJsonp(p,function(res){if(res.result==='success'){if(res.notFound&&res.notFound.length)notFound=notFound.concat(res.notFound);i++;tries=0;onProgress&&onProgress(i,chunks.length);next();}else fail(res.message||'Server error');},fail,25000);
+      tkJsonp(p,function(res){if(res.result==='success'){if(res.notFound&&res.notFound.length)notFound=notFound.concat(res.notFound);if(res.epoch)epoch=res.epoch;i++;tries=0;onProgress&&onProgress(i,chunks.length);next();}else fail(res.message||'Server error');},fail,25000);
     }
     function fail(msg){if(tries<2){tries++;setTimeout(next,900*tries);}else onErr(msg);}
     next();
@@ -2118,6 +2121,7 @@
   }
   function tkOnLogout(){
     TK.enabled=false;TK.isKeeper=false;TK.plant='';TK.inv=[];TK.parts=[];TK.count={};TK.req=null;
+    TKS.plant='';TKS.dirty={};TKS.ver=0;TKS.epoch='';TKS.deferred={};
     document.querySelectorAll('.tk-tab').forEach(function(b){b.style.display='none';});
     document.querySelectorAll('.tk-plant-sel').forEach(function(sel){sel.disabled=false;sel.selectedIndex=0;});
     document.getElementById('tkCountList').innerHTML='<div class="tk-empty">Select a plant to load the inventory...</div>';
@@ -2142,6 +2146,7 @@
     document.querySelectorAll('.tk-plant-sel').forEach(function(sel){sel.value=TK.plant;if(!TK.plant)sel.selectedIndex=0;});
     TK.inv=[];TK.invByKey={};TK.parts=[];TK.partsByKey={};TK.syncSig='';tkPendingItems=null;
     TK.count=((tkLsGet(tkLsKey('count'))||{}).items)||{};
+    tkSharedLoad();
     TK.req=tkLoadReq();
     tkRenderReq();
     tkShowSync(null);
@@ -2166,7 +2171,7 @@
     else list.innerHTML='<div class="tk-empty">Loading '+tkEsc(plant)+' inventory...</div>';
     tkJsonp({action:'getSapInventory',plant:plant},function(res){
       if(TK.plant!==plant)return;
-      if(res.result==='success'&&res.items){tkLsSet(cacheKey,{items:res.items,at:Date.now()});tkSetInventory(res.items);tkCountNote('');tkShowSync(res.sync);TK.syncSig=tkSyncSig(res.sync);}
+      if(res.result==='success'&&res.items){tkLsSet(cacheKey,{items:res.items,at:Date.now()});tkSetInventory(res.items);tkCountNote('');tkShowSync(res.sync);TK.syncSig=tkSyncSig(res.sync);tkSharedPull();}
       else if(!cached)list.innerHTML='<div class="tk-empty">'+tkEsc(res.message||'No inventory found for '+plant+'.')+'<br><button type="button" class="tk-link-btn" onclick="tkLoadInventory()">Retry</button></div>';
       else tkCountNote('Could not refresh list · showing saved copy');
     },function(){
@@ -2196,6 +2201,7 @@
           '<div class="tk-cell"><label>Variance</label><div class="tk-box tk-var">—</div></div>'+
         '</div>'+
         '<input type="text" class="tk-remarks" placeholder="Remarks — where is this item being used?" value="'+tkEsc(d.remarks||'')+'"/>'+
+        '<div class="tk-by"></div>'+
       '</div>';
     }).join('');
     list.innerHTML=html;
@@ -2212,6 +2218,7 @@
     card.classList.toggle('need-remark',v!==null&&v!==0&&!String(d.remarks||'').trim());
     box.className='tk-box tk-var'+(v===null?'':v===0?' zero':v<0?' short':' over');
     box.textContent=v===null?'—':(v>0?'+':'')+tkFmt(v);
+    var byEl=card.querySelector('.tk-by');if(byEl){var has=a!==null||String(d.remarks||'').trim();byEl.textContent=(has&&d.by)?'✓ '+d.by+(d.at?' · '+new Date(d.at).toLocaleTimeString('en-PH',{hour:'numeric',minute:'2-digit'}):''):'';}
   }
   // one delegated listener for all count inputs
   document.getElementById('tkCountList').addEventListener('input',function(e){
@@ -2220,14 +2227,16 @@
     if(e.target.classList.contains('tk-actual'))d.actual=e.target.value;
     else if(e.target.classList.contains('tk-remarks'))d.remarks=e.target.value;
     else return;
+    d.by=currentUser?currentUser.name:'';d.at=Date.now();
     if((d.actual===''||d.actual==null)&&!String(d.remarks||'').trim())delete TK.count[key];else TK.count[key]=d;
-    tkPaintCard(card);tkUpdateProgress();tkQueueCountSave();
+    TKS.dirty[key]=Date.now();
+    tkPaintCard(card);tkUpdateProgress();tkQueueCountSave();tkSharedQueuePush();
   });
   function tkQueueCountSave(){clearTimeout(TK.countTimer);tkCountNote('Saving...');TK.countTimer=setTimeout(tkSaveCountDraft,400);}
   function tkSaveCountDraft(){
     clearTimeout(TK.countTimer);TK.countTimer=null;
     if(!TK.plant)return;
-    var ok=tkLsSet(tkLsKey('count'),{items:TK.count,updated:Date.now()});
+    var ok=tkLsSet(tkLsKey('count'),{items:TK.count,updated:Date.now()});tkSharedSave();
     tkCountNote(ok?'Progress saved on this device · '+tkClock()+' — not yet submitted':'⚠ Could not save on this device (storage full?)');
   }
   function tkCountNote(msg){var el=document.getElementById('tkCountSaved');el.innerHTML=msg?'<span class="dot"></span>'+tkEsc(msg):'';}
@@ -2269,13 +2278,23 @@
   function tkSubmitCount(){
     if(TK.submitting)return;
     if(!TK.plant){showToast('Select a plant first.',true);return;}
+    tkSetBtn('tkCountSubmitBtn',true,SPIN_SVG+' Getting everyone\'s counts...');
+    tkSharedSync(function(ok){
+      tkSetBtn('tkCountSubmitBtn',false,SEND_SVG+' SUBMIT COUNT <span class="tk-btn-sub" id="tkCountBtnSub"></span>');tkUpdateProgress();
+      if(!ok&&!confirm('Could not get the latest counts from the others counting with you.\n\nSubmit only what is on this phone?'))return;
+      tkSubmitCountNow();
+    });
+  }
+  function tkSubmitCountNow(){
+    if(TK.submitting)return;
+    if(!TK.plant){showToast('Select a plant first.',true);return;}
     tkSaveCountDraft();
     var rows=[],noRemark=0,varItems=0;
     TK.inv.forEach(function(it){
       var d=TK.count[it.key];if(!d)return;var a=tkNum(d.actual);if(a===null)return;
       var v=tkVariance(it),rem=String(d.remarks||'').trim();
       if(v!==null&&v!==0){varItems++;if(!rem)noRemark++;}
-      rows.push({code:it.code,desc:it.description,uom:it.uom,loc:it.location,sap:it.qty,safety:it.safety,actual:a,variance:v,remarks:rem});
+      rows.push({code:it.code,desc:it.description,uom:it.uom,loc:it.location,sap:it.qty,safety:it.safety,actual:a,variance:v,remarks:rem,by:d.by||(currentUser?currentUser.name:'')});
     });
     if(!rows.length){showToast('Enter at least one actual count.',true);return;}
     if(rows.length<TK.inv.length&&!confirm('Only '+rows.length+' of '+TK.inv.length+' items are counted.\n\nSubmit the count anyway?'))return;
@@ -2288,8 +2307,8 @@
     var base={type:'tool_count',count_id:id,timestamp:now.toISOString(),date:now.toLocaleDateString('en-PH'),time:now.toLocaleTimeString('en-PH'),plant:TK.plant,toolkeeper:currentUser?currentUser.name:'',total_items:TK.inv.length,counted_items:rows.length,variance_items:varItems};
     var chunks=tkChunk(rows,4500),label=SEND_SVG+' SUBMIT COUNT <span class="tk-btn-sub" id="tkCountBtnSub"></span>';
     TK.submitting=true;tkSetBtn('tkCountSubmitBtn',true,SPIN_SVG+' Sending...');
-    tkSendChunks(base,chunks,function(i,n){if(n>1)tkSetBtn('tkCountSubmitBtn',true,SPIN_SVG+' Sending '+i+'/'+n+'...');},function(notFound){
-      TK.submitting=false;
+    tkSendChunks(base,chunks,function(i,n){if(n>1)tkSetBtn('tkCountSubmitBtn',true,SPIN_SVG+' Sending '+i+'/'+n+'...');},function(notFound,epoch){
+      TK.submitting=false;TKS.dirty={};TKS.deferred={};TKS.ver=0;TKS.mySubmit=id;if(epoch)TKS.epoch=epoch;tkSharedSave();
       tkLsDel(tkLsKey('count'));tkLsDel(tkLsKey('countmeta'));TK.count={};
       tkSetBtn('tkCountSubmitBtn',false,label);tkRenderCount();tkCountNote('');
       showToast('Count submitted · '+rows.length+' items ('+id+')');
@@ -2301,6 +2320,90 @@
     });
   }
 
+
+  // ── Shared count: several people count the same plant together ──
+  // Every edit goes to the server (TOOL COUNT DRAFT); every phone pulls the others' edits every few seconds.
+  var TKS={plant:'',ver:0,epoch:'',dirty:{},deferred:{},pushTimer:null,pushing:false,pulling:false,mySubmit:''};
+  function tkSharedKey(){return tkLsKey('shared');}
+  function tkSharedSave(){if(TK.plant)tkLsSet(tkSharedKey(),{epoch:TKS.epoch,dirty:TKS.dirty});}
+  function tkSharedLoad(){var d=tkLsGet(tkSharedKey())||{};TKS.plant=TK.plant;TKS.ver=0;TKS.epoch=d.epoch||'';TKS.dirty=d.dirty||{};TKS.deferred={};}
+  function tkSharedQueuePush(){clearTimeout(TKS.pushTimer);TKS.pushTimer=setTimeout(function(){tkSharedPush();},1200);}
+  function tkSharedPush(cb){
+    var plant=TK.plant,keys=Object.keys(TKS.dirty);
+    if(!plant||!currentUser){cb&&cb(false);return;}
+    if(!keys.length){cb&&cb(true);return;}
+    if(TKS.pushing||!TKS.epoch){if(!TKS.epoch)tkSharedPull(function(){if(TKS.epoch)tkSharedPush(cb);else cb&&cb(false);});else setTimeout(function(){tkSharedPush(cb);},700);return;}
+    TKS.pushing=true;
+    var snap={},items=keys.map(function(k){var d=TK.count[k]||{};var it={k:k,a:d.actual==null?'':String(d.actual),r:String(d.remarks||'')};snap[k]=it.a+'\u0001'+it.r;return it;});
+    var chunks=tkChunk(items,3200),i=0;
+    function next(){
+      if(TK.plant!==plant){TKS.pushing=false;cb&&cb(false);return;}
+      if(i>=chunks.length){TKS.pushing=false;tkSharedSave();cb&&cb(true);return;}
+      tkJsonp({action:'draftPut',plant:plant,epoch:TKS.epoch,by:currentUser?currentUser.name:'',items:JSON.stringify(chunks[i])},function(res){
+        if(res.result==='stale'){TKS.pushing=false;tkSharedPull(function(){cb&&cb(false);});return;}
+        if(res.result!=='success'){TKS.pushing=false;cb&&cb(false);return;}
+        chunks[i].forEach(function(it){var d=TK.count[it.k]||{};var now=(d.actual==null?'':String(d.actual))+'\u0001'+String(d.remarks||'');if(now===snap[it.k])delete TKS.dirty[it.k];});
+        i++;next();
+      },function(){TKS.pushing=false;cb&&cb(false);},20000);
+    }
+    next();
+  }
+  function tkSharedPull(cb){
+    var plant=TK.plant;
+    if(!plant||!currentUser||TKS.pulling){cb&&cb(false);return;}
+    TKS.pulling=true;
+    tkJsonp({action:'draftGet',plant:plant,since:TKS.ver,epoch:TKS.epoch},function(res){
+      TKS.pulling=false;
+      if(TK.plant!==plant||res.result!=='success'){cb&&cb(false);return;}
+      var hadEpoch=!!TKS.epoch,epochChanged=hadEpoch&&TKS.epoch!==res.epoch;
+      if(epochChanged){
+        // someone submitted this plant's count: start a fresh list
+        TK.count={};TKS.dirty={};TKS.deferred={};
+        tkLsDel(tkLsKey('count'));tkLsDel(tkLsKey('countmeta'));
+        var by=res.last&&res.last.by;
+        if(!(res.last&&res.last.id&&res.last.id===TKS.mySubmit))showToast('Count submitted'+(by?' by '+by:'')+' — the list was cleared for a new count');
+        tkRenderCount();
+      } else if(!hadEpoch){
+        // first time sharing on this phone: send up anything already counted here
+        Object.keys(TK.count).forEach(function(k){TKS.dirty[k]=TKS.dirty[k]||Date.now();});
+      }
+      TKS.epoch=res.epoch;TKS.ver=res.ver;
+      tkSharedApply(res.items||[]);
+      tkSharedSave();
+      if(Object.keys(TKS.dirty).length)tkSharedQueuePush();
+      cb&&cb(true);
+    },function(){TKS.pulling=false;cb&&cb(false);},20000);
+  }
+  function tkSharedApply(items){
+    if(!items.length)return;
+    var list=document.getElementById('tkCountList'),ae=document.activeElement,focusKey=null;
+    if(ae&&list.contains(ae)){var fc=ae.closest('.tk-item');if(fc)focusKey=fc.dataset.key;}
+    var changed=0;
+    items.forEach(function(it){
+      if(TKS.dirty[it.k])return;                       // my own newer edit wins until it is sent
+      if(it.k===focusKey){TKS.deferred[it.k]=it;return;} // never change the box I am typing in
+      tkSharedSet(it);changed++;
+    });
+    if(changed){tkUpdateProgress();tkFilterCount();tkLsSet(tkLsKey('count'),{items:TK.count,updated:Date.now()});}
+  }
+  function tkSharedSet(it){
+    var a=it.a==null?'':String(it.a),r=String(it.r||'');
+    if(a===''&&!r.trim())delete TK.count[it.k];
+    else TK.count[it.k]={actual:a,remarks:r,by:it.by||'',at:it.at||Date.now()};
+    var card=document.querySelector('#tkCountList .tk-item[data-key="'+(window.CSS&&CSS.escape?CSS.escape(it.k):it.k)+'"]');
+    if(card){card.querySelector('.tk-actual').value=a;card.querySelector('.tk-remarks').value=r;tkPaintCard(card);}
+  }
+  function tkSharedSync(cb){tkSharedPush(function(ok1){tkSharedPull(function(ok2){if(Object.keys(TKS.dirty).length)tkSharedPush(function(ok3){cb(ok1&&ok2&&ok3);});else cb(ok1&&ok2);});});}
+  document.getElementById('tkCountList').addEventListener('focusout',function(e){
+    var card=e.target.closest&&e.target.closest('.tk-item');if(!card)return;
+    setTimeout(function(){var k=card.dataset.key,it=TKS.deferred[k];if(!it)return;delete TKS.deferred[k];
+      if(card.contains(document.activeElement))return;if(!TKS.dirty[k]){tkSharedSet(it);tkUpdateProgress();tkFilterCount();}},250);
+  });
+  setInterval(function(){
+    if(!TK.enabled||!TK.plant||!currentUser||document.visibilityState!=='visible'||TK.submitting)return;
+    tkSharedPull();
+  },5000);
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&TK.plant)setTimeout(function(){tkSharedPull();},800);else if(Object.keys(TKS.dirty).length)tkSharedPush();});
 
   // ── SBO last sync + "Sync SBO now" ──
   function tkSyncText(t){return String(t||'').replace(/^Last (server )?sync( was)?:?\s*/i,'');}
