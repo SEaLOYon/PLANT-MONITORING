@@ -977,6 +977,16 @@
 <div class="toast" id="toast"></div>
 
 <script>
+  // Call the Apps Script server WITHOUT the phone's Google sign-in cookies (like incognito).
+  // Phones signed in to several Google accounts get their requests rejected otherwise.
+  (function(){
+    var orig=document.createElement;
+    document.createElement=function(tag){
+      var el=orig.apply(document,arguments);
+      if(String(tag).toLowerCase()==='script'){try{el.crossOrigin='anonymous';}catch(e){}}
+      return el;
+    };
+  })();
 
   // Register service worker for PWA install + smart cache
   if('serviceWorker' in navigator){
