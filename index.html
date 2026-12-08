@@ -1566,11 +1566,11 @@
     function tryLogin() {
       attempt++;
       var cbName='loginCb_'+Date.now()+'_'+attempt, s=document.createElement('script');
-      var timeout=setTimeout(function(){cleanup();if(attempt<2){tryLogin();}else{loginFailed('Connection timeout. Check internet.');}},15000);
+      var timeout=setTimeout(function(){cleanup();if(attempt<3){btn.innerHTML=SPIN_SVG+' Still connecting...';tryLogin();}else{loginFailed('Connection timeout. Check internet.');}},20000);
       function cleanup(){clearTimeout(timeout);delete window[cbName];if(s.parentNode)s.parentNode.removeChild(s);}
       window[cbName]=function(res){cleanup();if(res&&res.result==='success'&&res.user){loginSuccess(res.user);}else{loginFailed(res&&res.message?res.message:'Incorrect username or password.');}};
-      s.onerror=function(){cleanup();if(attempt<2){setTimeout(tryLogin,500);}else{loginFailed('Network error. Try again in a moment.');}};
-      s.src=SCRIPT_URL+'?action=login&username='+encodeURIComponent(username)+'&password='+encodeURIComponent(password)+'&callback='+cbName;
+      s.onerror=function(){cleanup();if(attempt<4){btn.innerHTML=SPIN_SVG+' Retrying ('+attempt+')...';setTimeout(tryLogin,[0,1500,3500,6000][attempt]);}else{loginFailed('Cannot reach the TechMon server. Check Wi-Fi/data, or turn off any ad-blocker / Private DNS for this app, then try again.');}};
+      s.src=SCRIPT_URL+'?action=login&_t='+Date.now()+'&username='+encodeURIComponent(username)+'&password='+encodeURIComponent(password)+'&callback='+cbName;
       document.head.appendChild(s);
     }
     tryLogin();
@@ -2626,6 +2626,8 @@
 
   // Auto sign-in if this device has a remembered session
   restoreSession();
+  // Wake the Apps Script server while the user types, so the first login isn't a cold start.
+  (function(){try{if(currentUser)return;var cb='tmWarm_'+Date.now();window[cb]=function(){delete window[cb];};var s=document.createElement('script');s.onerror=s.onload=function(){if(s.parentNode)s.parentNode.removeChild(s);};s.src=SCRIPT_URL+'?action=getDeviceConfig&_t='+Date.now()+'&callback='+cb;document.head.appendChild(s);}catch(e){}})();
 </script>
 </body>
 </html>
