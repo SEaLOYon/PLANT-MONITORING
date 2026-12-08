@@ -387,6 +387,11 @@
   .db-refresh{height:34px;padding:0 .8rem;border-radius:8px;border:1px solid var(--border);background:var(--surface2);color:var(--accent2);font-family:Rajdhani,sans-serif;font-weight:700;font-size:.75rem;letter-spacing:.06em;cursor:pointer;display:flex;align-items:center;gap:6px;}
   .db-refresh svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2;}
   .db-refresh.busy svg{animation:spin 1s linear infinite;}
+  .acct-card{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;padding:.8rem 1rem;}
+  .acct-txt{flex:1;min-width:200px;display:flex;flex-direction:column;gap:2px;font-size:.8rem;color:var(--muted,#94a3b8);}
+  .acct-txt b{color:var(--text,#e2e8f0);font-size:.9rem;}
+  .acct-banner{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:9999;background:#1e293b;border:1px solid #3b82f6;color:#e2e8f0;border-radius:12px;padding:.7rem .9rem;display:flex;gap:.7rem;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.45);font-size:.85rem;max-width:92vw;}
+  .acct-banner button{background:#3b82f6;color:#fff;border:0;border-radius:8px;padding:.45rem .8rem;font-weight:700;cursor:pointer;}
   .db-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:.9rem;margin-bottom:.9rem;}
   .db-grid .card{margin-bottom:0;}
   .db-plant-head{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;margin-bottom:.2rem;}
@@ -842,6 +847,10 @@
     <button type="button" class="db-refresh" id="dbRefresh" onclick="dbLoad()"><svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>REFRESH</button>
   </div>
 
+  <div class="card acct-card">
+    <div class="acct-txt"><b>Accounts</b><span>Edited the TECHNICIANS sheet (role, plant, shift, name, password)? Press to apply it on every phone now.</span></div>
+    <button type="button" class="db-refresh" id="acctApplyBtn" onclick="acctApplyAll()"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>APPLY ACCOUNT CHANGES</button>
+  </div>
   <div class="db-grid" id="dbPlants"><div class="card"><div class="tk-empty">Loading spare count...</div></div></div>
 
   <div class="card"><div class="card-title">Items With Variance</div>
@@ -1088,6 +1097,7 @@
       cleanup();
       if(res&&res.result==='success'){
         var wasFirst=pwFirstMode;pwFirstMode=false;pwTempPw='';
+        try{var ss=acctSess();ss.pwSig='';localStorage.setItem(SESSION_KEY,JSON.stringify(ss));}catch(e){}setTimeout(function(){acctCheck('pw');},800);
         closePwChange();
         showToast(wasFirst?'Password set — welcome!':'Password updated successfully!');
       } else {
@@ -1571,7 +1581,7 @@
     var btn=document.getElementById('loginBtn'),errEl=document.getElementById('loginError');
     if(!username||!password){errEl.textContent='Please enter both fields.';errEl.classList.add('show');return;}
     btn.disabled=true;btn.innerHTML=SPIN_SVG+' Signing in...';errEl.classList.remove('show');
-    pwTempPw=password;
+    pwTempPw=password;window.__loginTyped=username;
     var attempt = 0;
     function tryLogin() {
       attempt++;
@@ -1662,6 +1672,7 @@
     dbOnLogin(user);
     saveSession(user);
     checkPwSetup(user);
+    (function(r){setTimeout(function(){acctCheck(r);},r==='open'?1500:500);})(loginSuccess._silent?'open':'login');
     if(!loginSuccess._silent) showToast('Welcome, '+user.name+'!');
   }
 
@@ -1975,7 +1986,10 @@
      STAY SIGNED IN (remember login on this device until logout)
   ══════════════════════════════════════ */
   var SESSION_KEY='techmon_session_v1';
-  function saveSession(user){try{localStorage.setItem(SESSION_KEY,JSON.stringify({user:user,at:Date.now()}));}catch(e){}}
+  function acctSess(){try{return JSON.parse(localStorage.getItem(SESSION_KEY)||'null')||{};}catch(e){return {};}}
+  function saveSession(user){try{var old=acctSess(),typed=window.__loginTyped||'';window.__loginTyped='';
+    var keepOld=old.user&&old.user.name===user.name;
+    localStorage.setItem(SESSION_KEY,JSON.stringify({user:user,at:Date.now(),login:String(typed||(keepOld&&old.login)||'').trim(),pwSig:keepOld?old.pwSig:'',ver:keepOld?old.ver:''}));}catch(e){}}
   function clearSession(){try{localStorage.removeItem(SESSION_KEY);}catch(e){}}
   function restoreSession(){
     var data=null;
@@ -1987,6 +2001,56 @@
     try{loginSuccess(data.user);}catch(e){clearSession();overlay.classList.remove('hiding','hidden');}
     loginSuccess._silent=false;
   }
+
+  /* ── Account refresh: sheet edits apply without logging out ── */
+  var ACCT={openedAt:Date.now(),busy:false,lastVerCheck:0};
+  function acctNorm(u){u=u||{};return [u.name,u.plant,u.shift,u.role].map(function(v){return String(v==null?'':v).trim().toUpperCase();}).join('|');}
+  function acctCheck(reason){
+    if(!currentUser||ACCT.busy)return;
+    var sess=acctSess();ACCT.busy=true;
+    tkJsonp({action:'getProfile',username:sess.login||'',name:currentUser.name||''},function(res){
+      ACCT.busy=false;if(!currentUser||!res)return;
+      if(res.result==='notfound'){showToast('Your account was removed — please contact your admin.',true);setTimeout(doLogout,1500);return;}
+      if(res.result!=='success'||!res.user)return;
+      sess=acctSess();
+      if(sess.pwSig&&res.pwSig&&sess.pwSig!==res.pwSig){alert('Your password was changed by the admin. Please log in again with the new password.');doLogout();return;}
+      var changed=acctNorm(res.user)!==acctNorm(currentUser);
+      var merged={};for(var k in currentUser)merged[k]=currentUser[k];
+      ['name','plant','shift','role'].forEach(function(k){merged[k]=res.user[k];});
+      sess.user=changed?merged:currentUser;sess.pwSig=res.pwSig||sess.pwSig;sess.ver=res.ver;if(!sess.login&&res.user.username)sess.login=res.user.username;
+      try{localStorage.setItem(SESSION_KEY,JSON.stringify(sess));}catch(e){}
+      if(!changed)return;
+      if(reason==='open'&&Date.now()-ACCT.openedAt<15000){location.reload();return;}
+      acctBanner();
+    },function(){ACCT.busy=false;},20000);
+  }
+  function acctBanner(){
+    if(document.getElementById('acctBanner'))return;
+    var b=document.createElement('div');b.className='acct-banner';b.id='acctBanner';
+    b.innerHTML='<span>Your account was updated by the admin.</span><button type="button">Reload</button>';
+    b.querySelector('button').onclick=function(){location.reload();};
+    document.body.appendChild(b);
+  }
+  function acctPollVer(){
+    if(!currentUser||document.visibilityState!=='visible')return;
+    tkJsonp({action:'acctVer'},function(res){
+      if(!res||res.result!=='success')return;
+      var sess=acctSess();
+      if(sess.ver&&String(res.ver)!==String(sess.ver))acctCheck('push');
+      else if(!sess.ver){sess.ver=res.ver;try{localStorage.setItem(SESSION_KEY,JSON.stringify(sess));}catch(e){}}
+    },function(){},15000);
+  }
+  function acctApplyAll(){
+    if(!currentUser||currentUser.role!=='SUPER')return;
+    var btn=document.getElementById('acctApplyBtn');btn.classList.add('busy');btn.disabled=true;
+    tkJsonp({action:'applyAccounts',by:acctSess().login||currentUser.name},function(res){
+      btn.classList.remove('busy');btn.disabled=false;
+      if(res&&res.result==='success'){showToast('Account changes sent — open phones update within a minute');acctCheck('push');}
+      else showToast((res&&res.message)||'Could not apply changes',true);
+    },function(){btn.classList.remove('busy');btn.disabled=false;showToast('Could not reach the server — try again',true);},20000);
+  }
+  setInterval(acctPollVer,60000);
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(acctPollVer,2500);});
 
   /* ══════════════════════════════════════
      TOOL KEEPER — COUNT / LIST / REQUEST
