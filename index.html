@@ -2069,7 +2069,7 @@
   function tkSetPlant(plant){
     TK.plant=plant||'';
     document.querySelectorAll('.tk-plant-sel').forEach(function(sel){sel.value=TK.plant;if(!TK.plant)sel.selectedIndex=0;});
-    TK.inv=[];TK.invByKey={};TK.parts=[];TK.partsByKey={};
+    TK.inv=[];TK.invByKey={};TK.parts=[];TK.partsByKey={};TK.syncSig='';tkPendingItems=null;
     TK.count=((tkLsGet(tkLsKey('count'))||{}).items)||{};
     TK.req=tkLoadReq();
     tkRenderReq();
@@ -2095,7 +2095,7 @@
     else list.innerHTML='<div class="tk-empty">Loading '+tkEsc(plant)+' inventory...</div>';
     tkJsonp({action:'getSapInventory',plant:plant},function(res){
       if(TK.plant!==plant)return;
-      if(res.result==='success'&&res.items){tkLsSet(cacheKey,{items:res.items,at:Date.now()});tkSetInventory(res.items);tkCountNote('');tkShowSync(res.sync);}
+      if(res.result==='success'&&res.items){tkLsSet(cacheKey,{items:res.items,at:Date.now()});tkSetInventory(res.items);tkCountNote('');tkShowSync(res.sync);TK.syncSig=tkSyncSig(res.sync);}
       else if(!cached)list.innerHTML='<div class="tk-empty">'+tkEsc(res.message||'No inventory found for '+plant+'.')+'<br><button type="button" class="tk-link-btn" onclick="tkLoadInventory()">Retry</button></div>';
       else tkCountNote('Could not refresh list · showing saved copy');
     },function(){
@@ -2272,6 +2272,51 @@
       },10000);
     },function(msg){done(false,'Sync failed ('+msg+')');},60000);
   }
+
+  // ── Auto-refresh: when another account syncs this plant's SBO, quietly reload the list.
+  //    Typed counts/remarks (TK.count, saved on this device) are never touched.
+  function tkSyncSig(sync){return sync?tkSyncText(sync.inventory)+'|'+tkSyncText(sync.count):'';}
+  var tkWatchBusy=false,tkPendingItems=null;
+  function tkWatchSync(){
+    if(!TK.enabled||!TK.plant||tkSyncPoll||tkWatchBusy||document.visibilityState!=='visible'||TK.submitting)return;
+    var plant=TK.plant;tkWatchBusy=true;
+    tkJsonp({action:'sboSyncStatus',plant:plant},function(st){
+      tkWatchBusy=false;
+      if(TK.plant!==plant||st.result!=='success'||!st.sync)return;
+      if(/generating|retrieved/i.test(st.sync.inventory)){tkShowSync(st.sync);return;}
+      var sig=tkSyncSig(st.sync);
+      if(!TK.syncSig||sig===TK.syncSig)return;
+      tkQuietRefresh(plant);
+    },function(){tkWatchBusy=false;},20000);
+  }
+  function tkQuietRefresh(plant){
+    tkJsonp({action:'getSapInventory',plant:plant},function(res){
+      if(TK.plant!==plant||res.result!=='success'||!res.items)return;
+      tkLsSet('techmon_tk_invcache_'+plant,{items:res.items,at:Date.now()});
+      TK.syncSig=tkSyncSig(res.sync);tkShowSync(res.sync);
+      tkPendingItems=res.items;tkApplyPending();
+      tkLoadParts();
+    },function(){},60000);
+  }
+  // Apply the new list only when the tool keeper is not typing in a count/remarks box.
+  function tkApplyPending(){
+    if(!tkPendingItems)return;
+    var list=document.getElementById('tkCountList'),ae=document.activeElement;
+    if(ae&&list.contains(ae)&&/INPUT|TEXTAREA/.test(ae.tagName))return; // retried on focusout
+    var items=tkPendingItems;tkPendingItems=null;
+    var before=TK.inv.length,oldKeys={};TK.inv.forEach(function(it){oldKeys[it.key]=1;});
+    // keep the card at the top of the screen in place
+    var anchorKey=null,anchorTop=0;
+    var cards=list.querySelectorAll('.tk-item');
+    for(var i=0;i<cards.length;i++){var r=cards[i].getBoundingClientRect();if(cards[i].style.display!=='none'&&r.bottom>0){anchorKey=cards[i].dataset.key;anchorTop=r.top;break;}}
+    tkSetInventory(items);
+    if(anchorKey){var c=list.querySelector('.tk-item[data-key="'+(window.CSS&&CSS.escape?CSS.escape(anchorKey):anchorKey)+'"]');if(c)window.scrollBy(0,c.getBoundingClientRect().top-anchorTop);}
+    var added=TK.inv.filter(function(it){return !oldKeys[it.key];}).length;
+    showToast('SBO was synced · list updated'+(added?' ('+added+' new item'+(added>1?'s':'')+')':'')+' · your counts are kept');
+  }
+  document.getElementById('tkCountList').addEventListener('focusout',function(){setTimeout(tkApplyPending,300);});
+  setInterval(tkWatchSync,60000);
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(tkWatchSync,1500);});
 
   /* ───────── SPARE PART LIST ───────── */
   function tkLoadParts(){
