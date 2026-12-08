@@ -2114,8 +2114,8 @@
     if(!TK.inv.length){list.innerHTML='<div class="tk-empty">No inventory items for '+tkEsc(TK.plant)+' yet.</div>';tkUpdateProgress();return;}
     var html=TK.inv.map(function(it){
       var d=TK.count[it.key]||{};
-      var meta=[it.code?'<span class="code">'+tkEsc(it.code)+'</span>':'',it.uom?tkEsc(it.uom):'',it.safety?'Safety stock: '+tkFmt(it.safety):'',it.location?'📍 '+tkEsc(it.location):'',it.category?tkEsc(it.category):''].filter(Boolean).join(' · ');
-      var search=(it.code+' '+it.description+' '+it.location+' '+it.category).toLowerCase();
+      var meta=[it.code?'<span class="code">'+tkEsc(it.code)+'</span>':'',it.uom?tkEsc(it.uom):'',it.specs?tkEsc(it.specs):'',it.safety?'Safety stock: '+tkFmt(it.safety):'',it.location?'📍 '+tkEsc(it.location):'',it.category?tkEsc(it.category):''].filter(Boolean).join(' · ');
+      var search=(it.code+' '+it.description+' '+it.specs+' '+it.location+' '+it.category).toLowerCase();
       return '<div class="tk-item" data-key="'+tkEsc(it.key)+'" data-search="'+tkEsc(search)+'">'+
         '<div class="tk-item-name">'+tkEsc(it.description||it.code)+'</div>'+
         (meta?'<div class="tk-item-meta">'+meta+'</div>':'')+
@@ -2204,7 +2204,7 @@
       var d=TK.count[it.key];if(!d)return;var a=tkNum(d.actual);if(a===null)return;
       var v=tkVariance(it),rem=String(d.remarks||'').trim();
       if(v!==null&&v!==0){varItems++;if(!rem)noRemark++;}
-      rows.push({code:it.code,desc:it.description,uom:it.uom,loc:it.location,sap:it.qty,actual:a,variance:v,remarks:rem});
+      rows.push({code:it.code,desc:it.description,uom:it.uom,loc:it.location,sap:it.qty,safety:it.safety,actual:a,variance:v,remarks:rem});
     });
     if(!rows.length){showToast('Enter at least one actual count.',true);return;}
     if(rows.length<TK.inv.length&&!confirm('Only '+rows.length+' of '+TK.inv.length+' items are counted.\n\nSubmit the count anyway?'))return;
@@ -2238,22 +2238,39 @@
     var box=document.getElementById('tkSyncBox');
     if(!sync){box.style.display='none';return;}
     box.style.display='';
-    document.getElementById('tkSyncInv').textContent=tkSyncText(sync.inventory)||'unknown';
-    document.getElementById('tkSyncCount').textContent=tkSyncText(sync.count)||'unknown';
-    var d=tkSyncDate(sync.count),w=document.getElementById('tkSyncWarn');
-    var days=d?Math.floor((Date.now()-d.getTime())/864e5):null;
-    if(days!==null&&days>3){w.style.display='';w.textContent='⚠ Count sheet is '+days+' days old — sync the SBO before counting so you count against the latest SAP stock.';}
-    else w.style.display='none';
+    var inv=String(sync.inventory||''),cnt=String(sync.count||'');
+    document.getElementById('tkSyncInv').textContent=tkSyncText(inv)||'unknown';
+    document.getElementById('tkSyncCount').textContent=tkSyncText(cnt)||'unknown';
+    var w=document.getElementById('tkSyncWarn'),d=tkSyncDate(inv),days=d?Math.floor((Date.now()-d.getTime())/864e5):null,msg='';
+    if(/generating|retrieved/i.test(inv))msg='⏳ SBO is generating the SAP inventory right now...';
+    else if(/failed/i.test(inv))msg='⚠ The last SBO generate failed — try Sync SBO now again.';
+    else if(days!==null&&days>=1)msg='⚠ SAP inventory is '+days+' day'+(days>1?'s':'')+' old — press Sync SBO now so you count against the latest SAP stock.';
+    w.style.display=msg?'':'none';w.textContent=msg;
   }
+  var tkSyncPoll=null;
   function tkSyncSbo(){
-    if(!TK.plant)return;
-    if(!confirm('Sync the '+TK.plant+' SBO workbook now?\n\nThis refreshes the SAP inventory in the count list. It can take a minute.'))return;
-    var btn=document.getElementById('tkSyncBtn');btn.disabled=true;btn.textContent='Syncing... (can take a minute)';
-    tkJsonp({action:'syncSbo',plant:TK.plant,what:'count',by:currentUser?currentUser.name:''},function(res){
-      btn.disabled=false;btn.textContent='⟳ Sync SBO now';
-      if(res.result==='success'){showToast('SBO synced — reloading list');tkShowSync(res.sync);tkLoadInventory();}
-      else showToast(res.message||'Sync failed',true);
-    },function(msg){btn.disabled=false;btn.textContent='⟳ Sync SBO now';showToast('Sync failed ('+msg+')',true);},330000);
+    if(!TK.plant||tkSyncPoll)return;
+    if(!confirm('Sync the '+TK.plant+' SBO workbook now?\n\nThis presses GENERATE (My Inventory) and then SYNC (Spare parts Count). It usually takes 1–3 minutes.'))return;
+    var btn=document.getElementById('tkSyncBtn'),plant=TK.plant;
+    var before={inv:document.getElementById('tkSyncInv').textContent,cnt:document.getElementById('tkSyncCount').textContent};
+    function done(ok,msg){clearInterval(tkSyncPoll);tkSyncPoll=null;btn.disabled=false;btn.textContent='⟳ Sync SBO now';showToast(msg,!ok);if(ok&&TK.plant===plant)tkLoadInventory();}
+    btn.disabled=true;btn.textContent='Starting SBO sync...';
+    tkJsonp({action:'syncSbo',plant:plant,by:currentUser?currentUser.name:''},function(res){
+      if(res.result!=='success'){done(false,res.message||'Sync failed');return;}
+      var started=Date.now();btn.textContent='Generating SAP inventory... (0:00)';
+      tkSyncPoll=setInterval(function(){
+        var secs=Math.round((Date.now()-started)/1000);
+        btn.textContent=(secs<20?'Generating':'Generating / syncing')+' SAP inventory... ('+Math.floor(secs/60)+':'+pad(secs%60)+')';
+        if(secs>420){done(false,'SBO sync is taking long — check the SBO workbook.');return;}
+        tkJsonp({action:'sboSyncStatus',plant:plant},function(st){
+          if(st.result!=='success'||!st.sync)return;
+          if(TK.plant===plant)tkShowSync(st.sync);
+          var inv=tkSyncText(st.sync.inventory),cnt=tkSyncText(st.sync.count);
+          if(/failed/i.test(st.sync.inventory)){done(false,'SBO generate failed: '+tkSyncText(st.sync.inventory));return;}
+          if(inv!==before.inv&&!/generating|retrieved/i.test(st.sync.inventory)&&cnt!==before.cnt)done(true,'SBO synced — list updated to the latest SAP inventory');
+        },function(){},20000);
+      },10000);
+    },function(msg){done(false,'Sync failed ('+msg+')');},60000);
   }
 
   /* ───────── SPARE PART LIST ───────── */
