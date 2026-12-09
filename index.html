@@ -389,6 +389,11 @@
   .db-refresh svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2;}
   .db-refresh.busy svg{animation:spin 1s linear infinite;}
   .tk-split{color:#fbbf24;font-weight:600;}
+  body.tk-viewer #tkSyncBtn, body.tk-viewer .tk-fixed-bar, body.tk-viewer #tab-tkreq,
+  body.tk-viewer #tkListNoMatch .tk-link-btn { display:none !important; }
+  body.tk-viewer .tk-actual, body.tk-viewer .tk-remarks { pointer-events:none; background:rgba(148,163,184,.08); border-style:dashed; }
+  body.tk-viewer .tk-actual:placeholder-shown, body.tk-viewer .tk-remarks:placeholder-shown { opacity:.45; }
+  .tk-viewer-badge { background:#475569 !important; }
   .tk-by{font-size:.68rem;color:#34d399;margin-top:4px;min-height:0;}
   .tk-by:empty{display:none;}
   .acct-card{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;padding:.8rem 1rem;}
@@ -2106,9 +2111,22 @@
   function tkOnLogin(user){
     var role=String(user.role||'').toUpperCase().replace(/[\s_-]/g,'');
     TK.isKeeper=role==='TOOLKEEPER';
-    TK.enabled=TK.isKeeper||role==='SUPER';
+    TK.isViewer=role==='VIEWER';
+    TK.enabled=TK.isKeeper||TK.isViewer||role==='SUPER';
+    document.body.classList.toggle('tk-viewer',TK.isViewer);
     document.querySelectorAll('.tk-tab').forEach(function(b){b.style.display=TK.enabled?'':'none';});
     if(!TK.enabled)return;
+    if(TK.isViewer){
+      // VIEWER: watch both plants' counts and the dashboard; nothing can be typed, submitted, synced or requested
+      document.getElementById('badgeName').innerHTML=tkEsc(user.name)+'<span class="tk-role-badge tk-viewer-badge">VIEWER</span>';
+      PANELS.forEach(function(p){var b=document.getElementById('tab-'+p);if(b&&p!=='tkcount'&&p!=='tklist'&&p!=='dash')b.style.display='none';});
+      document.getElementById('tab-dash').style.display='';
+      document.querySelectorAll('.tk-plant-sel').forEach(function(sel){sel.disabled=false;});
+      tkSetPlant(user.plant||'HOREB');
+      switchTab('tkcount');
+      tkCalcSticky();
+      return;
+    }
     document.querySelectorAll('.tk-name-val').forEach(function(el){el.textContent=user.name||'—';});
     if(TK.isKeeper){
       document.getElementById('badgeName').innerHTML=tkEsc(user.name)+'<span class="tk-role-badge">TOOL KEEPER</span>';
@@ -2120,7 +2138,7 @@
     tkCalcSticky();
   }
   function tkOnLogout(){
-    TK.enabled=false;TK.isKeeper=false;TK.plant='';TK.inv=[];TK.parts=[];TK.count={};TK.req=null;
+    TK.enabled=false;TK.isKeeper=false;TK.isViewer=false;document.body.classList.remove('tk-viewer');TK.plant='';TK.inv=[];TK.parts=[];TK.count={};TK.req=null;
     TKS.plant='';TKS.dirty={};TKS.ver=0;TKS.epoch='';TKS.deferred={};
     document.querySelectorAll('.tk-tab').forEach(function(b){b.style.display='none';});
     document.querySelectorAll('.tk-plant-sel').forEach(function(sel){sel.disabled=false;sel.selectedIndex=0;});
@@ -2130,7 +2148,7 @@
     setTimeout(function(){switchTab('electrical');},0);
   }
   function tkOnTabShown(id){
-    document.body.classList.toggle('tk-bar-on',id==='tkcount'||id==='tkreq');
+    document.body.classList.toggle('tk-bar-on',!TK.isViewer&&(id==='tkcount'||id==='tkreq'));
     if(id.indexOf('tk')===0)tkCalcSticky();
     if(id==='tkreq')tkRenderReq();
   }
@@ -2186,6 +2204,10 @@
     tkRenderCount();
   }
   function tkRenderCount(){
+    tkRenderCountInner();
+    if(TK.isViewer)document.querySelectorAll('#tkCountList .tk-actual,#tkCountList .tk-remarks').forEach(function(el){el.readOnly=true;el.tabIndex=-1;});
+  }
+  function tkRenderCountInner(){
     var list=document.getElementById('tkCountList');
     if(!TK.inv.length){list.innerHTML='<div class="tk-empty">No inventory items for '+tkEsc(TK.plant)+' yet.</div>';tkUpdateProgress();return;}
     var html=TK.inv.map(function(it){
@@ -2222,6 +2244,7 @@
   }
   // one delegated listener for all count inputs
   document.getElementById('tkCountList').addEventListener('input',function(e){
+    if(TK.isViewer)return;
     var card=e.target.closest('.tk-item');if(!card)return;
     var key=card.dataset.key,d=TK.count[key]||{};
     if(e.target.classList.contains('tk-actual'))d.actual=e.target.value;
@@ -2276,7 +2299,7 @@
   function tkClearSearch(id){var el=document.getElementById(id);el.value='';el.dispatchEvent(new Event('input'));el.focus();}
 
   function tkSubmitCount(){
-    if(TK.submitting)return;
+    if(TK.submitting||TK.isViewer)return;
     if(!TK.plant){showToast('Select a plant first.',true);return;}
     tkSetBtn('tkCountSubmitBtn',true,SPIN_SVG+' Getting everyone\'s counts...');
     tkSharedSync(function(ok){
@@ -2329,6 +2352,7 @@
   function tkSharedLoad(){var d=tkLsGet(tkSharedKey())||{};TKS.plant=TK.plant;TKS.ver=0;TKS.epoch=d.epoch||'';TKS.dirty=d.dirty||{};TKS.deferred={};}
   function tkSharedQueuePush(){clearTimeout(TKS.pushTimer);TKS.pushTimer=setTimeout(function(){tkSharedPush();},1200);}
   function tkSharedPush(cb){
+    if(TK.isViewer){TKS.dirty={};cb&&cb(true);return;}
     var plant=TK.plant,keys=Object.keys(TKS.dirty);
     if(!plant||!currentUser){cb&&cb(false);return;}
     if(!keys.length){cb&&cb(true);return;}
@@ -2423,6 +2447,7 @@
   }
   var tkSyncPoll=null;
   function tkSyncSbo(){
+    if(TK.isViewer)return;
     if(!TK.plant||tkSyncPoll)return;
     if(!confirm('Sync the '+TK.plant+' SBO workbook now?\n\nThis presses GENERATE (My Inventory) and then SYNC (Spare parts Count). It usually takes 1–3 minutes.'))return;
     var btn=document.getElementById('tkSyncBtn'),plant=TK.plant;
@@ -2538,6 +2563,7 @@
     document.getElementById('tkListNoMatch').style.display=(TK.parts.length&&!shown)?'':'none';
   }
   function tkHoldPart(key,toggle){
+    if(TK.isViewer)return;
     var p=TK.partsByKey[key];if(!p||!TK.req)return;
     if(TK.req.list[key]){
       if(toggle){delete TK.req.list[key];showToast('Removed from request');}
@@ -2568,6 +2594,7 @@
     });
   })();
   function tkRequestFromSearch(){
+    if(TK.isViewer)return;
     var q=document.getElementById('tkListSearch').value.trim();
     tkAddExtra(q);switchTab('tkreq');
   }
@@ -2679,8 +2706,8 @@
   var DB={data:null,plant:'',varFilter:'all',reqFilter:'Pending',sortKey:'abs',sortDir:-1,loadedAt:0,loading:false};
   var dbVarLimit=50;
   function dbOnLogin(user){
-    var isSuper=String(user.role||'').toUpperCase()==='SUPER';
-    document.getElementById('tab-dash').style.display=isSuper?'':'none';
+    var r=String(user.role||'').toUpperCase();
+    document.getElementById('tab-dash').style.display=(r==='SUPER'||r==='VIEWER')?'':'none';
   }
   function dbOnShow(){ if(!DB.data||Date.now()-DB.loadedAt>5*60*1000) dbLoad(); }
   function dbLoad(){
