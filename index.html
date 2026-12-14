@@ -339,7 +339,11 @@
   .tk-item-name{font-weight:500;font-size:.9rem;line-height:1.3;color:var(--text);}
   .tk-item-meta{font-size:.7rem;color:var(--muted);margin-top:2px;font-family:Rajdhani,sans-serif;font-weight:600;letter-spacing:.04em;}
   .tk-item-meta .code{color:var(--accent2);}
-  .tk-count-row{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:.5rem;margin-top:.6rem;align-items:end;}
+  .tk-count-row{display:grid;grid-template-columns:1fr 1fr 1.25fr 1fr;gap:.5rem;margin-top:.6rem;align-items:end;}
+  .tk-box.tk-last{flex-direction:column;line-height:1.05;color:#9fb3c8;}
+  .tk-box.tk-last .tk-nocount{font-size:.7rem;font-weight:600;letter-spacing:.04em;opacity:.6;}
+  .tk-box.tk-last small{font-size:.55rem;font-weight:600;letter-spacing:.03em;opacity:.75;margin-top:1px;}
+  @media (max-width:420px){.tk-count-row{gap:.35rem;}.tk-cell label{font-size:.52rem;letter-spacing:.05em;}}
   .tk-cell label{display:block;font-family:Rajdhani,sans-serif;font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:center;margin-bottom:3px;}
   .tk-box{height:44px;display:flex;align-items:center;justify-content:center;background:var(--surface2);border:1px dashed rgba(99,180,255,.18);border-radius:9px;font-family:Rajdhani,sans-serif;font-weight:700;font-size:1.1rem;color:var(--muted);}
   .tk-box.zero{color:var(--success);border:1px solid rgba(16,185,129,.4);background:rgba(16,185,129,.08);}
@@ -2179,7 +2183,7 @@
     return (items||[]).map(function(it,i){
       var code=String(it.code||'').trim(),key=code||('ROW'+i+'-'+String(it.description||'').slice(0,20));
       if(seen[key]){seen[key]++;key=key+'#'+seen[key];}else seen[key]=1;
-      return {key:key,code:code,description:String(it.description||''),uom:String(it.uom||''),qty:tkNum(it[qtyField]),location:String(it.location||''),category:String(it.category||''),specs:String(it.specs||''),global:tkNum(it.global),safety:tkNum(it.safety),split:String(it.split||'')};
+      return {key:key,code:code,description:String(it.description||''),uom:String(it.uom||''),qty:tkNum(it[qtyField]),location:String(it.location||''),category:String(it.category||''),specs:String(it.specs||''),global:tkNum(it.global),safety:tkNum(it.safety),split:String(it.split||''),last:tkNum(it.last),lastDate:String(it.last_date||'')};
     });
   }
   function tkLoadInventory(){
@@ -2219,6 +2223,7 @@
         (meta?'<div class="tk-item-meta">'+meta+'</div>':'')+
         '<div class="tk-count-row">'+
           '<div class="tk-cell"><label>SAP Qty</label><div class="tk-box">'+tkFmt(it.qty)+'</div></div>'+
+          '<div class="tk-cell"><label>Last Count</label><div class="tk-box tk-last"'+(it.lastDate?' title="Counted '+tkEsc(it.lastDate)+'"':'')+'>'+(it.last===null?'<span class="tk-nocount">No count</span>':tkFmt(it.last))+(it.lastDate?'<small>'+tkEsc(it.lastDate)+'</small>':'')+'</div></div>'+
           '<div class="tk-cell"><label>Actual Count</label><input type="number" class="tk-actual" inputmode="decimal" step="any" min="0" placeholder="0" value="'+tkEsc(d.actual==null?'':d.actual)+'"/></div>'+
           '<div class="tk-cell"><label>Variance</label><div class="tk-box tk-var">—</div></div>'+
         '</div>'+
